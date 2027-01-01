@@ -1,275 +1,597 @@
 <?php
 $pageTitle = 'Beranda';
-$activePage = 'beranda';
+$activeMenu = 'berita';
 require_once __DIR__ . '/includes/head.php';
-require_once __DIR__ . '/includes/navbar.php';
+require_once __DIR__ . '/includes/header.php';
 ?>
 
-<main class="flex-1">
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden bg-white border-b border-slate-200 bg-grid-pattern">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18 lg:py-22">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-50 text-primary-800 border border-primary-200 text-xs font-semibold">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <?= e($siteConfig['status_pendaftaran']) ?> • TA <?= e($siteConfig['academic_year']) ?>
-                    </div>
+<main class="max-w-[1140px] mx-auto px-4 pt-4 pb-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- KOLOM UTAMA KIRI -->
+        <div class="lg:col-span-8 space-y-8 min-w-0">
 
-                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
-                        Penerimaan Peserta Didik Baru <span class="text-primary-700"><?= e($siteConfig['school_short']) ?></span>
+            <!-- 1. HERO LEAD STORY -->
+            <section>
+                <article>
+                    <a href="<?= e(url('berita.php')) ?>" class="block">
+                        <img src="<?= e(asset('img/news-hero-rektorat.jpg')) ?>"
+                             alt="Rektor Universitas Islam Madura menyampaikan kebijakan akademik 2027"
+                             class="w-full aspect-16/10 object-cover">
+                    </a>
+                    <div class="mt-2.5 text-[11px] text-gray-500">01 Januari 2027</div>
+                    <h1 class="mt-1 text-xl sm:text-2xl font-extrabold leading-snug text-gray-900 hover:text-[#cc0000]">
+                        <a href="<?= e(url('berita.php')) ?>">
+                            Rektor UIM Pamekasan Dorong Riset Terapan dan Akselerasi Layanan Akademik Digital di Tahun 2027
+                        </a>
                     </h1>
-
-                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-                        <?= e($siteConfig['tagline']) ?>. Daftarkan diri Anda secara daring, unggah berkas persyaratan, dan pantau hasil verifikasi serta pengumuman seleksi dari mana saja.
+                    <p class="mt-2 text-xs sm:text-[13px] text-gray-600 leading-relaxed">
+                        PAMEKASAN, Breaking-uim.ac.id | Rektor Universitas Islam Madura (UIM) menegaskan komitmen peningkatan mutu penelitian dosen dan mahasiswa serta percepatan layanan akademik terintegrasi [...]
                     </p>
+                </article>
+            </section>
 
-                    <div class="flex flex-wrap items-center gap-3.5 pt-1">
-                        <a href="<?= e(url('pendaftaran.php')) ?>"
-                           class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-primary-700 hover:bg-primary-800 shadow-sm transition-all">
-                            <span>Isi Formulir Pendaftaran</span>
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-                            </svg>
+            <!-- 2. BERITA TERKAIT (CAROUSEL 3 KOLOM) -->
+            <section data-carousel>
+                <div class="border-b border-gray-200 pb-2 mb-4 flex items-center justify-between">
+                    <h2 class="text-xs font-extrabold uppercase tracking-wide text-gray-900">BERITA TERKAIT</h2>
+                </div>
+
+                <div class="relative">
+                    <button type="button"
+                            data-carousel-prev
+                            aria-label="Sebelumnya"
+                            class="hidden sm:flex items-center justify-center w-6 h-6 bg-white/95 border border-gray-300 text-gray-700 hover:text-[#cc0000] text-xs font-bold absolute -left-2.5 top-12 z-10 cursor-pointer">
+                        &lsaquo;
+                    </button>
+
+                    <div data-carousel-track class="grid grid-flow-col auto-cols-[80%] sm:auto-cols-[31.8%] gap-4 overflow-x-auto scroll-smooth snap-x no-scrollbar">
+                        <article class="snap-start">
+                            <a href="<?= e(url('berita.php')) ?>" class="block">
+                                <img src="<?= e(asset('img/news-seminar.jpg')) ?>" alt="Seminar Nasional UIM" class="w-full aspect-16/10 object-cover mb-2">
+                            </a>
+                            <div class="text-[10px] text-gray-400 mb-1">31 Desember 2026</div>
+                            <h3 class="text-xs font-bold leading-snug text-gray-900 hover:text-[#cc0000] line-clamp-4">
+                                <a href="<?= e(url('berita.php')) ?>">
+                                    Fakultas Ekonomi dan Bisnis UIM Gelar Seminar Nasional Kewirausahaan Santri Digital 2027
+                                </a>
+                            </h3>
+                        </article>
+
+                        <article class="snap-start">
+                            <a href="<?= e(url('berita.php')) ?>" class="block">
+                                <img src="<?= e(asset('img/news-riset.jpg')) ?>" alt="Riset Mahasiswa Teknik UIM" class="w-full aspect-16/10 object-cover mb-2">
+                            </a>
+                            <div class="text-[10px] text-gray-400 mb-1">30 Desember 2026</div>
+                            <h3 class="text-xs font-bold leading-snug text-gray-900 hover:text-[#cc0000] line-clamp-4">
+                                <a href="<?= e(url('berita.php')) ?>">
+                                    Tim Riset Fakultas Teknik UIM Kembangkan Alat Pengering Tembakau dan Garam Berbasis Surya
+                                </a>
+                            </h3>
+                        </article>
+
+                        <article class="snap-start">
+                            <a href="<?= e(url('berita.php')) ?>" class="block">
+                                <img src="<?= e(asset('img/news-beasiswa.jpg')) ?>" alt="Beasiswa Mahasiswa UIM" class="w-full aspect-16/10 object-cover mb-2">
+                            </a>
+                            <div class="text-[10px] text-gray-400 mb-1">29 Desember 2026</div>
+                            <h3 class="text-xs font-bold leading-snug text-gray-900 hover:text-[#cc0000] line-clamp-4">
+                                <a href="<?= e(url('berita.php')) ?>">
+                                    Ratusan Mahasiswa Baru UIM Terima SK Beasiswa KIP-Kuliah dan Jalur Tahfidz Al-Qur'an
+                                </a>
+                            </h3>
+                        </article>
+
+                        <article class="snap-start">
+                            <a href="<?= e(url('berita.php')) ?>" class="block">
+                                <img src="<?= e(asset('img/news-ukm.jpg')) ?>" alt="Festival UKM UIM" class="w-full aspect-16/10 object-cover mb-2">
+                            </a>
+                            <div class="text-[10px] text-gray-400 mb-1">28 Desember 2026</div>
+                            <h3 class="text-xs font-bold leading-snug text-gray-900 hover:text-[#cc0000] line-clamp-4">
+                                <a href="<?= e(url('berita.php')) ?>">
+                                    BEM UIM Sukses Gelar Pekan Kreativitas Mahasiswa dan Bazar UMKM Mitra Kampus Pamekasan
+                                </a>
+                            </h3>
+                        </article>
+                    </div>
+
+                    <button type="button"
+                            data-carousel-next
+                            aria-label="Berikutnya"
+                            class="hidden sm:flex items-center justify-center w-6 h-6 bg-white/95 border border-gray-300 text-gray-700 hover:text-[#cc0000] text-xs font-bold absolute -right-2.5 top-12 z-10 cursor-pointer">
+                        &rsaquo;
+                    </button>
+                </div>
+            </section>
+
+            <!-- 3. HEADLINES (CAROUSEL 3 KOLOM + 6 ITEM HORIZONTAL) -->
+            <section class="space-y-6">
+                <div class="border-b border-gray-200 pb-2">
+                    <h2 class="text-xs font-extrabold uppercase tracking-wide text-gray-900">HEADLINES</h2>
+                </div>
+
+                <!-- Carousel Headlines -->
+                <div class="relative" data-carousel>
+                    <button type="button"
+                            data-carousel-prev
+                            aria-label="Sebelumnya"
+                            class="hidden sm:flex items-center justify-center w-6 h-6 bg-white/95 border border-gray-300 text-gray-700 hover:text-[#cc0000] text-xs font-bold absolute -left-2.5 top-12 z-10 cursor-pointer">
+                        &lsaquo;
+                    </button>
+
+                    <div data-carousel-track class="grid grid-flow-col auto-cols-[80%] sm:auto-cols-[31.8%] gap-4 overflow-x-auto scroll-smooth snap-x no-scrollbar">
+                        <article class="snap-start">
+                            <a href="<?= e(url('berita.php')) ?>" class="block">
+                                <img src="<?= e(asset('img/news-wisuda.jpg')) ?>" alt="Wisuda UIM Pamekasan" class="w-full aspect-16/10 object-cover mb-2">
+                            </a>
+                            <h3 class="text-xs font-bold leading-snug text-gray-900 hover:text-[#cc0000] line-clamp-3">
+                                <a href="<?= e(url('berita.php')) ?>">
+                                    Wisuda Sarjana UIM Pamekasan Kukuhkan Lulusan Berdaya Saing di Dunia Industri dan Pesantren
+                                </a>
+                            </h3>
+                        </article>
+
+                        <article class="snap-start">
+                            <a href="<?= e(url('berita.php')) ?>" class="block">
+                                <img src="<?= e(asset('img/news-ukm.jpg')) ?>" alt="Musyawarah Kerja BEM UIM" class="w-full aspect-16/10 object-cover mb-2">
+                            </a>
+                            <h3 class="text-xs font-bold leading-snug text-gray-900 hover:text-[#cc0000] line-clamp-3">
+                                <a href="<?= e(url('berita.php')) ?>">
+                                    Buka Rapat Kerja Ormawa UIM, Wakil Rektor III Dorong Program Mahasiswa Berdampak Nyata
+                                </a>
+                            </h3>
+                        </article>
+
+                        <article class="snap-start">
+                            <a href="<?= e(url('berita.php')) ?>" class="block">
+                                <img src="<?= e(asset('img/news-seminar.jpg')) ?>" alt="Simposium Fakultas Agama Islam UIM" class="w-full aspect-16/10 object-cover mb-2">
+                            </a>
+                            <h3 class="text-xs font-bold leading-snug text-gray-900 hover:text-[#cc0000] line-clamp-3">
+                                <a href="<?= e(url('berita.php')) ?>">
+                                    Fakultas Agama Islam UIM Hadirkan Pakar Pendidikan Islam Bahas Kurikulum Merdeka Belajar
+                                </a>
+                            </h3>
+                        </article>
+
+                        <article class="snap-start">
+                            <a href="<?= e(url('berita.php')) ?>" class="block">
+                                <img src="<?= e(asset('img/news-riset.jpg')) ?>" alt="Laboratorium Komputer UIM" class="w-full aspect-16/10 object-cover mb-2">
+                            </a>
+                            <h3 class="text-xs font-bold leading-snug text-gray-900 hover:text-[#cc0000] line-clamp-3">
+                                <a href="<?= e(url('berita.php')) ?>">
+                                    Prodi Teknik Informatika UIM Perbarui Fasilitas Laboratorium Jaringan dan Kecerdasan Buatan
+                                </a>
+                            </h3>
+                        </article>
+                    </div>
+
+                    <button type="button"
+                            data-carousel-next
+                            aria-label="Berikutnya"
+                            class="hidden sm:flex items-center justify-center w-6 h-6 bg-white/95 border border-gray-300 text-gray-700 hover:text-[#cc0000] text-xs font-bold absolute -right-2.5 top-12 z-10 cursor-pointer">
+                        &rsaquo;
+                    </button>
+                </div>
+
+                <!-- 6 Daftar Berita Horizontal -->
+                <div class="space-y-5 pt-2">
+                    <article class="flex flex-col sm:flex-row gap-4 items-start">
+                        <a href="<?= e(url('berita.php')) ?>" class="w-full sm:w-56 aspect-16/10 shrink-0 block">
+                            <img src="<?= e(asset('img/news-hero-rektorat.jpg')) ?>" alt="Rapat Senat UIM" class="w-full h-full object-cover">
                         </a>
-                        <a href="<?= e(url('cek-status.php')) ?>"
-                           class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 hover:border-slate-400 transition-all">
-                            <svg class="w-4 h-4 text-primary-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
-                            </svg>
-                            <span>Cek Status &amp; Pengumuman</span>
-                        </a>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 max-w-xl">
-                        <div>
-                            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900"><?= e((string) $siteConfig['total_kuota']) ?></div>
-                            <div class="text-xs sm:text-sm text-slate-500 font-medium">Total Daya Tampung</div>
-                        </div>
-                        <div>
-                            <div class="text-2xl sm:text-3xl font-extrabold text-primary-700"><?= e((string) $siteConfig['total_pendaftar']) ?></div>
-                            <div class="text-xs sm:text-sm text-slate-500 font-medium">Pendaftar Masuk</div>
-                        </div>
-                        <div>
-                            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600"><?= e((string) $siteConfig['terverifikasi']) ?></div>
-                            <div class="text-xs sm:text-sm text-slate-500 font-medium">Berkas Terverifikasi</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-5">
-                    <div class="relative rounded-2xl bg-white p-3 border border-slate-200 shadow-lg">
-                        <img src="<?= e(asset('img/hero-campus.svg')) ?>"
-                             alt="Ilustrasi Portal PPDB Digital"
-                             class="w-full h-auto rounded-xl">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Jalur Pendaftaran & Kuota -->
-    <section class="py-14 sm:py-16 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-primary-700">Jalur &amp; Kuota</span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Pilihan Jalur Pendaftaran PPDB</h2>
-                    <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">
-                        Pilih satu jalur pendaftaran yang paling sesuai dengan domisili, prestasi, maupun kondisi calon peserta didik.
-                    </p>
-                </div>
-                <a href="<?= e(url('panduan.php')) ?>" class="text-sm font-semibold text-primary-700 hover:text-primary-800 inline-flex items-center gap-1 shrink-0">
-                    Lihat Syarat Lengkap &rarr;
-                </a>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <?php foreach ($jalurPpdb as $jalur): ?>
-                    <?php
-                    $persentaseTerisi = (int) min(100, round(($jalur['terisi'] / max(1, $jalur['kuota_kursi'])) * 100));
-                    ?>
-                    <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:shadow-md hover:border-primary-200 transition-all flex flex-col">
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold <?= e(jalur_badge_classes($jalur['kode'])) ?>">
-                                Kuota <?= e((string) $jalur['kuota_persen']) ?>%
-                            </span>
-                            <span class="text-xs font-semibold text-slate-500"><?= e((string) $jalur['kuota_kursi']) ?> Kursi</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-900 mb-2"><?= e($jalur['nama']) ?></h3>
-                        <p class="text-sm text-slate-600 leading-relaxed mb-5 flex-1"><?= e($jalur['deskripsi']) ?></p>
-
-                        <div class="pt-4 border-t border-slate-100 space-y-2">
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="text-slate-500 font-medium">Pendaftar Terverifikasi</span>
-                                <span class="font-bold text-slate-800"><?= e((string) $jalur['terisi']) ?> / <?= e((string) $jalur['kuota_kursi']) ?></span>
+                        <div class="min-w-0">
+                            <div class="text-[10px] mb-1">
+                                <span class="font-bold uppercase text-[#cc0000]">REKTORAT UIM</span>
+                                <span class="text-gray-400 ml-1.5">01 Januari 2027</span>
                             </div>
-                            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-                                <div class="h-full rounded-full bg-primary-600" style="width: <?= e((string) $persentaseTerisi) ?>%"></div>
-                            </div>
+                            <h3 class="text-sm sm:text-[15px] font-bold leading-snug text-gray-900 hover:text-[#cc0000]">
+                                <a href="<?= e(url('berita.php')) ?>">
+                                    Senat Akademik UIM Tetapkan Kalender Perkuliahan Semester Genap dan Jadwal Pengisian KRS Online
+                                </a>
+                            </h3>
+                            <p class="mt-1.5 text-xs text-gray-600 leading-relaxed line-clamp-2">
+                                PAMEKASAN, Breaking-uim.ac.id | Bagian Akademik Universitas Islam Madura merilis edaran resmi jadwal perwalian, registrasi ulang, dan pengisian Kartu Rencana Studi [...]
+                            </p>
                         </div>
                     </article>
-                <?php endforeach; ?>
-            </div>
-        </div>
-    </section>
 
-    <!-- Alur Pendaftaran -->
-    <section class="py-14 sm:py-16 bg-white border-y border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-xs font-bold uppercase tracking-wider text-primary-700">Alur Pendaftaran</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">4 Langkah Mudah Mengikuti PPDB</h2>
-                <p class="text-sm sm:text-base text-slate-600 mt-2">
-                    Seluruh tahapan pendaftaran dapat dilakukan secara daring hingga pengumuman hasil seleksi.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <?php
-                $steps = [
-                    ['no' => '01', 'title' => 'Buat Akun & Isi Formulir', 'desc' => 'Lengkapi biodata calon siswa, alamat domisili, sekolah asal, dan pilih jalur pendaftaran.'],
-                    ['no' => '02', 'title' => 'Unggah Berkas Persyaratan', 'desc' => 'Scan dokumen wajib seperti Kartu Keluarga, Akta Kelahiran, SKL, dan Rapor dalam format PDF/JPG.'],
-                    ['no' => '03', 'title' => 'Verifikasi Panitia PPDB', 'desc' => 'Panitia memeriksa kelengkapan dan keabsahan dokumen secara daring. Pantau catatan secara berkala.'],
-                    ['no' => '04', 'title' => 'Pengumuman & Daftar Ulang', 'desc' => 'Cek hasil kelulusan menggunakan nomor pendaftaran atau NISN lalu lakukan daftar ulang di sekolah.'],
-                ];
-                ?>
-                <?php foreach ($steps as $step): ?>
-                    <div class="relative rounded-2xl bg-slate-50 border border-slate-200 p-6">
-                        <div class="w-11 h-11 rounded-xl bg-primary-700 text-white font-extrabold text-sm flex items-center justify-center mb-4 shadow-xs">
-                            <?= e($step['no']) ?>
-                        </div>
-                        <h3 class="text-base font-bold text-slate-900 mb-2"><?= e($step['title']) ?></h3>
-                        <p class="text-sm text-slate-600 leading-relaxed"><?= e($step['desc']) ?></p>
-                    </div>
-                <?php endforeach; ?>
-            </div>
-        </div>
-    </section>
-
-    <!-- Jadwal & Persyaratan Ringkas -->
-    <section class="py-14 sm:py-16 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                <!-- Timeline Jadwal -->
-                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
-                    <div class="flex items-center justify-between gap-4 mb-6">
-                        <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-primary-700">Linimasa Resmi</span>
-                            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Jadwal Pelaksanaan PPDB</h2>
-                        </div>
-                        <a href="<?= e(url('panduan.php#jadwal')) ?>" class="text-xs font-semibold text-primary-700 hover:underline">Detail &rarr;</a>
-                    </div>
-
-                    <div class="space-y-4">
-                        <?php foreach ($jadwalPpdb as $item): ?>
-                            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                                <div class="space-y-1">
-                                    <div class="text-sm font-bold text-slate-900"><?= e($item['tahap']) ?></div>
-                                    <div class="text-xs font-semibold text-primary-700"><?= e($item['tanggal']) ?></div>
-                                    <p class="text-xs text-slate-600 leading-relaxed"><?= e($item['keterangan']) ?></p>
-                                </div>
-                                <span class="self-start shrink-0 inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold <?= e(status_badge_classes($item['status'])) ?>">
-                                    <?= e($item['label']) ?>
-                                </span>
+                    <article class="flex flex-col sm:flex-row gap-4 items-start">
+                        <a href="<?= e(url('berita.php')) ?>" class="w-full sm:w-56 aspect-16/10 shrink-0 block">
+                            <img src="<?= e(asset('img/news-beasiswa.jpg')) ?>" alt="Beasiswa Mahasiswa UIM" class="w-full h-full object-cover">
+                        </a>
+                        <div class="min-w-0">
+                            <div class="text-[10px] mb-1">
+                                <span class="font-bold uppercase text-[#cc0000]">BEASISWA</span>
+                                <span class="text-gray-400 ml-1.5">31 Desember 2026</span>
                             </div>
-                        <?php endforeach; ?>
-                    </div>
-                </div>
-
-                <!-- Checklist Dokumen -->
-                <div class="lg:col-span-5 space-y-6">
-                    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
-                        <span class="text-xs font-bold uppercase tracking-wider text-primary-700">Berkas Digital</span>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 mb-5">Dokumen Persyaratan</h2>
-
-                        <ul class="space-y-3">
-                            <?php foreach ($dokumenSyarat as $dok): ?>
-                                <li class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100 last:border-b-0 last:pb-0">
-                                    <div class="flex items-start gap-2.5">
-                                        <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                                            </svg>
-                                        </span>
-                                        <div>
-                                            <div class="text-sm font-semibold text-slate-800"><?= e($dok['nama']) ?></div>
-                                            <div class="text-xs text-slate-500">Format: <?= e($dok['format']) ?> • Maks. <?= e($dok['maks']) ?></div>
-                                        </div>
-                                    </div>
-                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md <?= $dok['wajib'] ? 'bg-primary-50 text-primary-700' : 'bg-slate-100 text-slate-600' ?>">
-                                        <?= $dok['wajib'] ? 'Wajib' : 'Khusus Jalur' ?>
-                                    </span>
-                                </li>
-                            <?php endforeach; ?>
-                        </ul>
-                    </div>
-
-                    <div class="rounded-2xl bg-primary-900 text-white p-6 shadow-sm">
-                        <h3 class="text-base font-bold">Butuh Bantuan Pendaftaran?</h3>
-                        <p class="text-sm text-primary-100 mt-1.5 leading-relaxed">
-                            Tim panitia siap membantu kendala akun, berkas, atau titik zonasi pada jam layanan <?= e($siteConfig['hours']) ?>.
-                        </p>
-                        <div class="mt-4 pt-4 border-t border-primary-800 text-xs space-y-1 text-primary-100">
-                            <div>WhatsApp Helpdesk: <strong class="text-white"><?= e($siteConfig['whatsapp']) ?></strong></div>
-                            <div>Email: <strong class="text-white"><?= e($siteConfig['email']) ?></strong></div>
+                            <h3 class="text-sm sm:text-[15px] font-bold leading-snug text-gray-900 hover:text-[#cc0000]">
+                                <a href="<?= e(url('berita.php')) ?>">
+                                    Pendaftaran Beasiswa Tahfidz dan Prestasi Akademik UIM Gelombang I Resmi Dibuka Mulai Januari
+                                </a>
+                            </h3>
+                            <p class="mt-1.5 text-xs text-gray-600 leading-relaxed line-clamp-2">
+                                PAMEKASAN, Breaking-uim.ac.id | Panitia Penerimaan Mahasiswa Baru Universitas Islam Madura membuka kesempatan potongan UKT hingga 100 persen bagi penghafal Al-Qur'an [...]
+                            </p>
                         </div>
-                    </div>
+                    </article>
+
+                    <article class="flex flex-col sm:flex-row gap-4 items-start">
+                        <a href="<?= e(url('berita.php')) ?>" class="w-full sm:w-56 aspect-16/10 shrink-0 block">
+                            <img src="<?= e(asset('img/news-riset.jpg')) ?>" alt="Penelitian Mahasiswa Pertanian" class="w-full h-full object-cover">
+                        </a>
+                        <div class="min-w-0">
+                            <div class="text-[10px] mb-1">
+                                <span class="font-bold uppercase text-[#cc0000]">FAKULTAS PERTANIAN</span>
+                                <span class="text-gray-400 ml-1.5">30 Desember 2026</span>
+                            </div>
+                            <h3 class="text-sm sm:text-[15px] font-bold leading-snug text-gray-900 hover:text-[#cc0000]">
+                                <a href="<?= e(url('berita.php')) ?>">
+                                    Dukung Ketahanan Pangan Madura, Fakultas Pertanian UIM Salurkan Pupuk Hayati ke Kelompok Tani
+                                </a>
+                            </h3>
+                            <p class="mt-1.5 text-xs text-gray-600 leading-relaxed line-clamp-2">
+                                PAMEKASAN, Breaking-uim.ac.id | Program pengabdian masyarakat dosen dan mahasiswa Fakultas Pertanian UIM menyasar lahan produktif di wilayah Pamekasan bagian utara [...]
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="flex flex-col sm:flex-row gap-4 items-start">
+                        <a href="<?= e(url('berita.php')) ?>" class="w-full sm:w-56 aspect-16/10 shrink-0 block">
+                            <img src="<?= e(asset('img/news-seminar.jpg')) ?>" alt="Seminar Hukum UIM" class="w-full h-full object-cover">
+                        </a>
+                        <div class="min-w-0">
+                            <div class="text-[10px] mb-1">
+                                <span class="font-bold uppercase text-[#cc0000]">FAKULTAS HUKUM</span>
+                                <span class="text-gray-400 ml-1.5">29 Desember 2026</span>
+                            </div>
+                            <h3 class="text-sm sm:text-[15px] font-bold leading-snug text-gray-900 hover:text-[#cc0000]">
+                                <a href="<?= e(url('berita.php')) ?>">
+                                    Lembaga Konsultasi dan Bantuan Hukum Fakultas Hukum UIM Gelar Penyuluhan Hukum Desa Binaan
+                                </a>
+                            </h3>
+                            <p class="mt-1.5 text-xs text-gray-600 leading-relaxed line-clamp-2">
+                                PAMEKASAN, Breaking-uim.ac.id | Mahasiswa semester akhir Fakultas Hukum UIM turun mendampingi masyarakat desa dalam literasi regulasi administrasi kependudukan dan pertanahan [...]
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="flex flex-col sm:flex-row gap-4 items-start">
+                        <a href="<?= e(url('berita.php')) ?>" class="w-full sm:w-56 aspect-16/10 shrink-0 block">
+                            <img src="<?= e(asset('img/news-ukm.jpg')) ?>" alt="Kegiatan UKM UIM" class="w-full h-full object-cover">
+                        </a>
+                        <div class="min-w-0">
+                            <div class="text-[10px] mb-1">
+                                <span class="font-bold uppercase text-[#cc0000]">KEMAHASISWAAN</span>
+                                <span class="text-gray-400 ml-1.5">28 Desember 2026</span>
+                            </div>
+                            <h3 class="text-sm sm:text-[15px] font-bold leading-snug text-gray-900 hover:text-[#cc0000]">
+                                <a href="<?= e(url('berita.php')) ?>">
+                                    UKM Olahraga dan Seni UIM Siapkan Kontingen untuk Pekan Olahraga Mahasiswa Regional Jawa Timur
+                                </a>
+                            </h3>
+                            <p class="mt-1.5 text-xs text-gray-600 leading-relaxed line-clamp-2">
+                                PAMEKASAN, Breaking-uim.ac.id | Seleksi atlet mahasiswa di lingkungan Universitas Islam Madura mulai memasuki tahap pemusatan latihan intensif di kompleks GOR kampus [...]
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="flex flex-col sm:flex-row gap-4 items-start">
+                        <a href="<?= e(url('berita.php')) ?>" class="w-full sm:w-56 aspect-16/10 shrink-0 block">
+                            <img src="<?= e(asset('img/news-wisuda.jpg')) ?>" alt="Pengukuhan Lulusan FKIP UIM" class="w-full h-full object-cover">
+                        </a>
+                        <div class="min-w-0">
+                            <div class="text-[10px] mb-1">
+                                <span class="font-bold uppercase text-[#cc0000]">FKIP UIM</span>
+                                <span class="text-gray-400 ml-1.5">27 Desember 2026</span>
+                            </div>
+                            <h3 class="text-sm sm:text-[15px] font-bold leading-snug text-gray-900 hover:text-[#cc0000]">
+                                <a href="<?= e(url('berita.php')) ?>">
+                                    FKIP UIM Lepas Ratusan Mahasiswa Peserta Asistensi Mengajar ke Sekolah Mitra se-Madura
+                                </a>
+                            </h3>
+                            <p class="mt-1.5 text-xs text-gray-600 leading-relaxed line-clamp-2">
+                                PAMEKASAN, Breaking-uim.ac.id | Program penguatan kompetensi calon pendidik ini menempatkan mahasiswa di jenjang SMP dan SMA/MA untuk praktik pembelajaran inovatif [...]
+                            </p>
+                        </div>
+                    </article>
                 </div>
-            </div>
-        </div>
-    </section>
+            </section>
 
-    <!-- FAQ Accordion -->
-    <section class="py-14 sm:py-16 bg-white border-t border-slate-200">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-10">
-                <span class="text-xs font-bold uppercase tracking-wider text-primary-700">Pertanyaan Umum</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">FAQ Seputar PPDB Online</h2>
-            </div>
+            <!-- 4. BLOK RUBRIK AKADEMIK (MENGGANTIKAN POSISI OTOMOTIF DI REFERENSI) -->
+            <section class="space-y-6">
+                <div class="border-b border-gray-200 pb-2">
+                    <h2 class="text-xs font-extrabold uppercase tracking-wide text-gray-900">AKADEMIK</h2>
+                </div>
 
-            <div class="space-y-3" data-accordion-group>
-                <?php foreach ($faqList as $idx => $faq): ?>
-                    <div class="rounded-2xl border border-slate-200 bg-slate-50/60 overflow-hidden">
+                <!-- 3 Kartu Mini Atas -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <article>
+                        <a href="<?= e(url('berita.php')) ?>" class="block">
+                            <img src="<?= e(asset('img/news-hero-rektorat.jpg')) ?>" alt="Edaran Akademik UIM" class="w-full aspect-16/10 object-cover mb-2">
+                        </a>
+                        <div class="text-[10px] mb-1">
+                            <span class="font-bold uppercase text-[#cc0000]">AKADEMIK</span>
+                            <span class="text-gray-400 ml-1">01 Januari 2027</span>
+                        </div>
+                        <h3 class="text-xs font-bold leading-snug text-gray-900 hover:text-[#cc0000] line-clamp-3">
+                            <a href="<?= e(url('berita.php')) ?>">
+                                Jadwal Pengisian KRS dan Bimbingan Akademik Semester Genap 2026/2027 Dibuka
+                            </a>
+                        </h3>
+                    </article>
+
+                    <article>
+                        <a href="<?= e(url('berita.php')) ?>" class="block">
+                            <img src="<?= e(asset('img/news-riset.jpg')) ?>" alt="Hibah Penelitian LPPM UIM" class="w-full aspect-16/10 object-cover mb-2">
+                        </a>
+                        <div class="text-[10px] mb-1">
+                            <span class="font-bold uppercase text-[#cc0000]">LPPM UIM</span>
+                            <span class="text-gray-400 ml-1">30 Desember 2026</span>
+                        </div>
+                        <h3 class="text-xs font-bold leading-snug text-gray-900 hover:text-[#cc0000] line-clamp-3">
+                            <a href="<?= e(url('berita.php')) ?>">
+                                LPPM UIM Buka Penerimaan Proposal PKM dan Hibah Riset Internal Mahasiswa
+                            </a>
+                        </h3>
+                    </article>
+
+                    <article>
+                        <a href="<?= e(url('berita.php')) ?>" class="block">
+                            <img src="<?= e(asset('img/news-seminar.jpg')) ?>" alt="Akreditasi Prodi UIM" class="w-full aspect-16/10 object-cover mb-2">
+                        </a>
+                        <div class="text-[10px] mb-1">
+                            <span class="font-bold uppercase text-[#cc0000]">MUTU KAMPUS</span>
+                            <span class="text-gray-400 ml-1">29 Desember 2026</span>
+                        </div>
+                        <h3 class="text-xs font-bold leading-snug text-gray-900 hover:text-[#cc0000] line-clamp-3">
+                            <a href="<?= e(url('berita.php')) ?>">
+                                Tiga Program Studi di Lingkungan UIM Raih Peringkat Akreditasi Baik Sekali
+                            </a>
+                        </h3>
+                    </article>
+                </div>
+
+                <!-- 3 Item List Horizontal -->
+                <div class="space-y-5 pt-1">
+                    <article class="flex flex-col sm:flex-row gap-4 items-start">
+                        <a href="<?= e(url('berita.php')) ?>" class="w-full sm:w-56 aspect-16/10 shrink-0 block">
+                            <img src="<?= e(asset('img/news-seminar.jpg')) ?>" alt="Workshop Penulisan Skripsi" class="w-full h-full object-cover">
+                        </a>
+                        <div class="min-w-0">
+                            <div class="text-[10px] mb-1">
+                                <span class="font-bold uppercase text-[#cc0000]">PERPUSTAKAAN</span>
+                                <span class="text-gray-400 ml-1.5">28 Desember 2026</span>
+                            </div>
+                            <h3 class="text-sm sm:text-[15px] font-bold leading-snug text-gray-900 hover:text-[#cc0000]">
+                                <a href="<?= e(url('berita.php')) ?>">
+                                    UPT Perpustakaan UIM Gelar Pelatihan Manajemen Referensi Zotero dan Akses Jurnal Nasional
+                                </a>
+                            </h3>
+                            <p class="mt-1.5 text-xs text-gray-600 leading-relaxed line-clamp-2">
+                                PAMEKASAN, Breaking-uim.ac.id | Ratusan mahasiswa tingkat akhir mengikuti pendampingan teknik sitasi ilmiah dan penelusuran repositori tugas akhir di gedung perpustakaan pusat [...]
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="flex flex-col sm:flex-row gap-4 items-start">
+                        <a href="<?= e(url('berita.php')) ?>" class="w-full sm:w-56 aspect-16/10 shrink-0 block">
+                            <img src="<?= e(asset('img/news-beasiswa.jpg')) ?>" alt="Pertukaran Mahasiswa Merdeka UIM" class="w-full h-full object-cover">
+                        </a>
+                        <div class="min-w-0">
+                            <div class="text-[10px] mb-1">
+                                <span class="font-bold uppercase text-[#cc0000]">MBKM UIM</span>
+                                <span class="text-gray-400 ml-1.5">27 Desember 2026</span>
+                            </div>
+                            <h3 class="text-sm sm:text-[15px] font-bold leading-snug text-gray-900 hover:text-[#cc0000]">
+                                <a href="<?= e(url('berita.php')) ?>">
+                                    24 Mahasiswa UIM Lolos Seleksi Program Pertukaran Mahasiswa Merdeka ke Kampus Mitra Luar Jawa
+                                </a>
+                            </h3>
+                            <p class="mt-1.5 text-xs text-gray-600 leading-relaxed line-clamp-2">
+                                PAMEKASAN, Breaking-uim.ac.id | Para peserta akan menempuh perkuliahan satu semester sekaligus konversi 20 SKS pada program studi serumpun di perguruan tinggi mitra [...]
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="flex flex-col sm:flex-row gap-4 items-start">
+                        <a href="<?= e(url('berita.php')) ?>" class="w-full sm:w-56 aspect-16/10 shrink-0 block">
+                            <img src="<?= e(asset('img/news-riset.jpg')) ?>" alt="Sistem Informasi Akademik UIM" class="w-full h-full object-cover">
+                        </a>
+                        <div class="min-w-0">
+                            <div class="text-[10px] mb-1">
+                                <span class="font-bold uppercase text-[#cc0000]">PUSAT IT UIM</span>
+                                <span class="text-gray-400 ml-1.5">26 Desember 2026</span>
+                            </div>
+                            <h3 class="text-sm sm:text-[15px] font-bold leading-snug text-gray-900 hover:text-[#cc0000]">
+                                <a href="<?= e(url('berita.php')) ?>">
+                                    Pemutakhiran Portal SIAKAD UIM Hadirkan Fitur Cek Transkrip dan Surat Aktif Kuliah Mandiri
+                                </a>
+                            </h3>
+                            <p class="mt-1.5 text-xs text-gray-600 leading-relaxed line-clamp-2">
+                                PAMEKASAN, Breaking-uim.ac.id | Mahasiswa kini dapat mengunduh surat keterangan aktif kuliah bertanda tangan elektronik tanpa perlu antre di loket administrasi fakultas [...]
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 5. BERITA TERBARU + PAGINATION -->
+            <section class="space-y-6">
+                <div class="border-b border-gray-200 pb-2">
+                    <h2 class="text-xs font-extrabold uppercase tracking-wide text-gray-900">BERITA TERBARU</h2>
+                </div>
+
+                <!-- Halaman 1 Berita Terbaru -->
+                <div data-latest-page="1" class="space-y-6">
+                    <!-- Split Lead Feature -->
+                    <article class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-start">
+                        <a href="<?= e(url('berita.php')) ?>" class="sm:col-span-6 block">
+                            <img src="<?= e(asset('img/news-hero-rektorat.jpg')) ?>"
+                                 alt="Berita Terbaru Rektorat UIM"
+                                 class="w-full aspect-16/10 object-cover">
+                        </a>
+                        <div class="sm:col-span-6">
+                            <div class="text-[10px] mb-1.5">
+                                <span class="font-bold uppercase text-[#cc0000]">PAMEKASAN</span>
+                                <span class="text-gray-400 ml-1.5">01 Januari 2027</span>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-extrabold leading-snug text-gray-900 hover:text-[#cc0000]">
+                                <a href="<?= e(url('berita.php')) ?>">
+                                    UIM Pamekasan Siapkan Gedung Kuliah Terpadu dan Fasilitas Inkubator Bisnis Mahasiswa
+                                </a>
+                            </h3>
+                            <p class="mt-2 text-xs text-gray-600 leading-relaxed">
+                                PAMEKASAN, Breaking-uim.ac.id | Pembangunan sarana penunjang pembelajaran modern ditargetkan memperkuat ekosistem kewirausahaan dan praktik mahasiswa lintas fakultas [...]
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Carousel 3 Kolom Berita Terbaru -->
+                    <div class="relative" data-carousel>
                         <button type="button"
-                                class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-slate-900 hover:bg-slate-100/70 transition-colors"
-                                data-accordion-trigger
-                                aria-expanded="<?= $idx === 0 ? 'true' : 'false' ?>">
-                            <span><?= e($faq['tanya']) ?></span>
-                            <svg class="w-5 h-5 text-slate-500 shrink-0 transition-transform duration-200 <?= $idx === 0 ? 'rotate-180' : '' ?>"
-                                 data-accordion-icon
-                                 fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                            </svg>
+                                data-carousel-prev
+                                aria-label="Sebelumnya"
+                                class="hidden sm:flex items-center justify-center w-6 h-6 bg-white/95 border border-gray-300 text-gray-700 hover:text-[#cc0000] text-xs font-bold absolute -left-2.5 top-12 z-10 cursor-pointer">
+                            &lsaquo;
                         </button>
-                        <div class="<?= $idx === 0 ? '' : 'hidden' ?> px-5 pb-4 text-sm text-slate-600 leading-relaxed" data-accordion-panel>
-                            <?= e($faq['jawab']) ?>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
-            </div>
-        </div>
-    </section>
 
-    <!-- Bottom CTA -->
-    <section class="py-12 bg-primary-800 text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div>
-                <h2 class="text-2xl font-extrabold tracking-tight">Siap Mendaftar di <?= e($siteConfig['school_short']) ?>?</h2>
-                <p class="text-sm sm:text-base text-primary-100 mt-1">
-                    Pastikan seluruh dokumen digital telah disiapkan sebelum mengisi formulir pendaftaran online.
-                </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-3 shrink-0">
-                <a href="<?= e(url('pendaftaran.php')) ?>" class="px-5 py-3 rounded-xl text-sm font-bold bg-white text-primary-900 hover:bg-primary-50 transition-colors">
-                    Mulai Pendaftaran
-                </a>
-                <a href="<?= e(url('login.php')) ?>" class="px-5 py-3 rounded-xl text-sm font-bold border border-primary-400 text-white hover:bg-primary-700 transition-colors">
-                    Masuk Portal Siswa
-                </a>
-            </div>
+                        <div data-carousel-track class="grid grid-flow-col auto-cols-[80%] sm:auto-cols-[31.8%] gap-4 overflow-x-auto scroll-smooth snap-x no-scrollbar">
+                            <article class="snap-start">
+                                <a href="<?= e(url('berita.php')) ?>" class="block">
+                                    <img src="<?= e(asset('img/news-wisuda.jpg')) ?>" alt="Yudisium UIM" class="w-full aspect-16/10 object-cover mb-2">
+                                </a>
+                                <div class="text-[10px] text-gray-400 mb-1">28 Desember 2026</div>
+                                <h3 class="text-xs font-bold leading-snug text-gray-900 hover:text-[#cc0000] line-clamp-3">
+                                    <a href="<?= e(url('berita.php')) ?>">
+                                        Jadwal Yudisium dan Pendaftaran Wisuda Periode I Tahun 2027 Diumumkan
+                                    </a>
+                                </h3>
+                            </article>
+
+                            <article class="snap-start">
+                                <a href="<?= e(url('berita.php')) ?>" class="block">
+                                    <img src="<?= e(asset('img/news-ukm.jpg')) ?>" alt="Bakti Sosial Mahasiswa UIM" class="w-full aspect-16/10 object-cover mb-2">
+                                </a>
+                                <div class="text-[10px] text-gray-400 mb-1">27 Desember 2026</div>
+                                <h3 class="text-xs font-bold leading-snug text-gray-900 hover:text-[#cc0000] line-clamp-3">
+                                    <a href="<?= e(url('berita.php')) ?>">
+                                        UKM KSR PMI Unit UIM Gelar Donor Darah dan Layanan Kesehatan Gratis Kampus
+                                    </a>
+                                </h3>
+                            </article>
+
+                            <article class="snap-start">
+                                <a href="<?= e(url('berita.php')) ?>" class="block">
+                                    <img src="<?= e(asset('img/news-seminar.jpg')) ?>" alt="Kuliah Tamu MIPA UIM" class="w-full aspect-16/10 object-cover mb-2">
+                                </a>
+                                <div class="text-[10px] text-gray-400 mb-1">26 Desember 2026</div>
+                                <h3 class="text-xs font-bold leading-snug text-gray-900 hover:text-[#cc0000] line-clamp-3">
+                                    <a href="<?= e(url('berita.php')) ?>">
+                                        Fakultas MIPA UIM Gelar Kuliah Tamu Bioteknologi Pangan Berkelanjutan
+                                    </a>
+                                </h3>
+                            </article>
+
+                            <article class="snap-start">
+                                <a href="<?= e(url('berita.php')) ?>" class="block">
+                                    <img src="<?= e(asset('img/news-beasiswa.jpg')) ?>" alt="Mahasiswa Berprestasi UIM" class="w-full aspect-16/10 object-cover mb-2">
+                                </a>
+                                <div class="text-[10px] text-gray-400 mb-1">25 Desember 2026</div>
+                                <h3 class="text-xs font-bold leading-snug text-gray-900 hover:text-[#cc0000] line-clamp-3">
+                                    <a href="<?= e(url('berita.php')) ?>">
+                                        Mahasiswa PAI UIM Raih Juara I Musabaqah Karya Tulis Ilmiah Al-Qur'an
+                                    </a>
+                                </h3>
+                            </article>
+                        </div>
+
+                        <button type="button"
+                                data-carousel-next
+                                aria-label="Berikutnya"
+                                class="hidden sm:flex items-center justify-center w-6 h-6 bg-white/95 border border-gray-300 text-gray-700 hover:text-[#cc0000] text-xs font-bold absolute -right-2.5 top-12 z-10 cursor-pointer">
+                            &rsaquo;
+                        </button>
+                    </div>
+
+                    <!-- List Bawah Berita Terbaru -->
+                    <article class="flex flex-col sm:flex-row gap-4 items-start">
+                        <a href="<?= e(url('berita.php')) ?>" class="w-full sm:w-56 aspect-16/10 shrink-0 block">
+                            <img src="<?= e(asset('img/news-beasiswa.jpg')) ?>" alt="Penerimaan Mahasiswa Baru UIM" class="w-full h-full object-cover">
+                        </a>
+                        <div class="min-w-0">
+                            <div class="text-[10px] mb-1">
+                                <span class="font-bold uppercase text-[#cc0000]">PMB UIM</span>
+                                <span class="text-gray-400 ml-1.5">24 Desember 2026</span>
+                            </div>
+                            <h3 class="text-sm sm:text-[15px] font-bold leading-snug text-gray-900 hover:text-[#cc0000]">
+                                <a href="<?= e(url('berita.php')) ?>">
+                                    Sosialisasi Jalur Masuk Universitas Islam Madura Mulai Sasar Sekolah dan Pondok Pesantren
+                                </a>
+                            </h3>
+                            <p class="mt-1.5 text-xs text-gray-600 leading-relaxed line-clamp-2">
+                                PAMEKASAN, Breaking-uim.ac.id | Tim promosi PMB UIM mengunjungi puluhan SMA, SMK, dan Madrasah Aliyah di empat kabupaten di Madura untuk memperkenalkan program studi unggulan [...]
+                            </p>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Halaman 2 Berita Terbaru (ditampilkan saat klik Pagination 2) -->
+                <div data-latest-page="2" class="hidden space-y-5">
+                    <article class="flex flex-col sm:flex-row gap-4 items-start">
+                        <a href="<?= e(url('berita.php')) ?>" class="w-full sm:w-56 aspect-16/10 shrink-0 block">
+                            <img src="<?= e(asset('img/news-riset.jpg')) ?>" alt="Kerja Sama Riset UIM" class="w-full h-full object-cover">
+                        </a>
+                        <div class="min-w-0">
+                            <div class="text-[10px] mb-1">
+                                <span class="font-bold uppercase text-[#cc0000]">KERJA SAMA</span>
+                                <span class="text-gray-400 ml-1.5">22 Desember 2026</span>
+                            </div>
+                            <h3 class="text-sm sm:text-[15px] font-bold leading-snug text-gray-900 hover:text-[#cc0000]">
+                                <a href="<?= e(url('berita.php')) ?>">
+                                    UIM Tandatangani MoU Magang Industri dengan Sejumlah Perusahaan Digital Jawa Timur
+                                </a>
+                            </h3>
+                            <p class="mt-1.5 text-xs text-gray-600 leading-relaxed line-clamp-2">
+                                PAMEKASAN, Breaking-uim.ac.id | Kerja sama ini membuka jalur penempatan magang bersertifikat bagi mahasiswa Fakultas Teknik dan Fakultas Ekonomi dan Bisnis [...]
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="flex flex-col sm:flex-row gap-4 items-start">
+                        <a href="<?= e(url('berita.php')) ?>" class="w-full sm:w-56 aspect-16/10 shrink-0 block">
+                            <img src="<?= e(asset('img/news-ukm.jpg')) ?>" alt="Pengukuhan Pengurus Himpunan" class="w-full h-full object-cover">
+                        </a>
+                        <div class="min-w-0">
+                            <div class="text-[10px] mb-1">
+                                <span class="font-bold uppercase text-[#cc0000]">ORMAWA</span>
+                                <span class="text-gray-400 ml-1.5">20 Desember 2026</span>
+                            </div>
+                            <h3 class="text-sm sm:text-[15px] font-bold leading-snug text-gray-900 hover:text-[#cc0000]">
+                                <a href="<?= e(url('berita.php')) ?>">
+                                    Pelantikan Pengurus Himpunan Mahasiswa Prodi Periode 2027 Berlangsung Khidmat di Aula UIM
+                                </a>
+                            </h3>
+                            <p class="mt-1.5 text-xs text-gray-600 leading-relaxed line-clamp-2">
+                                PAMEKASAN, Breaking-uim.ac.id | Pengurus baru diharapkan mampu menggerakkan kegiatan ilmiah mahasiswa serta memperkuat literasi digital di lingkungan kampus [...]
+                            </p>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Pagination Kotak Merah Sesuai Referensi -->
+                <div class="pt-4 flex items-center justify-center gap-1.5 text-xs font-bold" data-pagination>
+                    <button type="button" data-page-btn="1" class="w-7 h-7 bg-[#cc0000] text-white cursor-pointer">1</button>
+                    <button type="button" data-page-btn="2" class="w-7 h-7 text-gray-700 hover:bg-gray-100 cursor-pointer">2</button>
+                    <a href="<?= e(url('kategori.php')) ?>" class="w-7 h-7 flex items-center justify-center text-gray-700 hover:bg-gray-100">3</a>
+                    <span class="px-1.5 text-gray-400">...</span>
+                    <a href="<?= e(url('kategori.php')) ?>" class="px-2 h-7 flex items-center justify-center text-gray-700 hover:bg-gray-100">24</a>
+                    <button type="button" data-page-next aria-label="Halaman berikutnya" class="w-7 h-7 bg-[#cc0000] text-white hover:bg-[#990000] cursor-pointer">&raquo;</button>
+                </div>
+            </section>
         </div>
-    </section>
+
+        <!-- SIDEBAR KANAN -->
+        <?php require __DIR__ . '/includes/sidebar.php'; ?>
+    </div>
 </main>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
