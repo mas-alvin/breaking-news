@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 88" fill="none" role="img" aria-label="Breaking News Universitas Islam Madura">
+  <!-- Live Campus Badge -->
+  <g transform="translate(8, 4)">
+    <rect x="0" y="0" width="112" height="19" rx="3" fill="#0F294D"/>
+    <circle cx="13" cy="9.5" r="3.5" fill="#EF4444"/>
+    <text x="23" y="13.5" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.8">LIVE KAMPUS</text>
+  </g>
+
+  <!-- Main Breaking + News Blocks -->
+  <g transform="translate(4, 24)">
+    <!-- Red skewed rectangle: BREAKING -->
+    <polygon points="8,0 202,0 194,38 0,38" fill="#CC0000"/>
+    <text x="16" y="27" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="900" font-style="italic" letter-spacing="0.6">BREAKING</text>
+
+    <!-- Dark Islamic Green / Navy skewed rectangle: NEWS -->
+    <polygon points="205,0 348,0 340,38 197,38" fill="#0B5D3B"/>
+    <text x="217" y="27" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="900" font-style="italic" letter-spacing="1.2">NEWS</text>
+  </g>
+
+  <!-- Bottom Strip: UNIVERSITAS ISLAM MADURA -->
+  <g transform="translate(6, 66)">
+    <rect x="0" y="0" width="336" height="19" rx="2" fill="#111827"/>
+    <rect x="0" y="0" width="5" height="19" fill="#EAB308"/>
+    <text x="14" y="13.5" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="800" letter-spacing="1.4">UNIVERSITAS ISLAM MADURA</text>
+  </g>
+</svg>
