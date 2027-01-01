@@ -91,7 +91,6 @@ $searchQuery = $searchQuery ?? '';
             <a href="<?= e(url('kategori.php?kat=wisuda')) ?>" class="uppercase hover:text-[#cc0000]">WISUDA</a>
             <a href="<?= e(url('kategori.php?kat=pmb')) ?>" class="uppercase hover:text-[#cc0000]">ADMISI PMB</a>
             <a href="<?= e(url('redaksi.php')) ?>" class="hover:text-[#cc0000]">Redaksi</a>
-            <a href="<?= e(url('admin/berita.php')) ?>" class="text-[#cc0000] font-bold hover:underline">Kelola Berita</a>
         </nav>
 
         <!-- Mobile Menu Drawer -->
@@ -105,7 +104,6 @@ $searchQuery = $searchQuery ?? '';
                 <a href="<?= e(url('kategori.php?kat=riset')) ?>" class="py-1.5 px-2 bg-gray-50 text-gray-800">RISET</a>
                 <a href="<?= e(url('kategori.php?kat=pmb')) ?>" class="py-1.5 px-2 bg-gray-50 text-gray-800">PMB UIM</a>
                 <a href="<?= e(url('redaksi.php')) ?>" class="py-1.5 px-2 bg-gray-50 text-gray-800">REDAKSI</a>
-                <a href="<?= e(url('admin/berita.php')) ?>" class="col-span-2 py-1.5 px-2 bg-red-50 text-[#cc0000]">KELOLA BERITA (ADMIN UI)</a>
             </div>
         </div>
 

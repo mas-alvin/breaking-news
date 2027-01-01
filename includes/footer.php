@@ -36,7 +36,6 @@
                     <a href="<?= e(url('kategori.php?kat=akademik')) ?>" class="hover:text-[#cc0000]">Portal Akademik UIM</a>
                     <a href="<?= e(url('kategori.php?kat=pmb')) ?>" class="hover:text-[#cc0000]">PMB UIM Pamekasan</a>
                     <a href="<?= e(url('redaksi.php')) ?>" class="hover:text-[#cc0000]">Humas UIM</a>
-                    <a href="<?= e(url('admin/berita.php')) ?>" class="text-[#cc0000] font-bold hover:underline">Kelola Berita (Admin)</a>
                 </div>
             </div>
         </div>
