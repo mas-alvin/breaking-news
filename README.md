@@ -1,66 +1,46 @@
-# Aplikasi PPDB Online — Struktur Frontend Statis (PHP + Tailwind CSS + JS)
+# Breaking News Universitas Islam Madura (UIM)
 
-Struktur frontend statis untuk sistem Penerimaan Peserta Didik Baru (PPDB) yang dibangun menggunakan **HTML di dalam template `.php`**, **Tailwind CSS v4**, dan **JavaScript (Vanilla JS)** tanpa ketergantungan database/backend terlebih dahulu.
+Frontend statis portal berita dan informasi kampus **Universitas Islam Madura** menggunakan **PHP (markup HTML statis hardcode)**, **Tailwind CSS v4**, dan **Vanilla JavaScript**.
 
 ## Struktur Direktori
 
 ```text
-ppdb/
 ├── config/
-│   └── app.php                  # Konfigurasi statis sekolah, helper URL/escaping, dan data contoh
+│   └── app.php                # Helper URL (url(), asset(), e()) tanpa array data dummy
 ├── includes/
-│   ├── head.php                 # Bagian <head> dan pemanggilan CSS Tailwind hasil build
-│   ├── navbar.php               # Navbar responsif portal publik
-│   ├── footer.php               # Footer publik & pemanggilan script JS
-│   ├── portal-layout-start.php  # Layout shell (Sidebar + Topbar) untuk portal Siswa & Admin
-│   └── portal-layout-end.php    # Penutup layout portal & script dashboard
-├── src/
-│   └── css/
-│       └── input.css            # Entry point Tailwind CSS v4 (@theme, custom utilities)
+│   ├── head.php               # Tag <head> dan pemanggilan assets/css/app.css
+│   ├── header.php             # Masthead logo UIM, pencarian, tanggal, navigasi 2 baris, ticker Kabar Spesial
+│   ├── sidebar.php            # Banner poster info UIM, Topik Populer, Berita Utama, Kemahasiswaan
+│   └── footer.php             # Footer redaksi & tombol kembali ke atas
+├── src/css/input.css          # Konfigurasi tema Tailwind CSS v4
 ├── assets/
-│   ├── css/
-│   │   └── app.css              # Output CSS Tailwind terkompilasi (siap pakai)
-│   ├── js/
-│   │   ├── main.js              # Navigasi mobile, accordion FAQ, tabs, modal/toast, demo login
-│   │   ├── registration.js      # Wizard formulir multi-step, preview upload, simulasi bukti daftar
-│   │   ├── status-check.js      # Simulasi pencarian status & pengumuman dari data dummy
-│   │   └── dashboard.js         # Filter tabel pendaftar, verifikasi berkas, & portal siswa
-│   └── img/
-│       ├── logo-sekolah.svg     # Logo vektor sekolah
-│       └── hero-campus.svg      # Ilustrasi vektor beranda
-├── siswa/
-│   ├── dashboard.php            # Ringkasan pendaftaran & kartu peserta calon siswa
-│   ├── biodata.php              # Pratinjau biodata & nilai rapor siswa
-│   └── berkas.php               # Manajemen unggah ulang & status berkas
+│   ├── css/app.css            # Hasil build CSS Tailwind siap pakai
+│   ├── js/main.js             # Interaksi menu, dropdown fakultas, carousel, pagination, scroll top
+│   ├── js/admin-berita.js     # Interaksi UI statis CRUD berita (Create, Edit, Filter, Delete)
+│   └── img/                   # Logo Breaking News UIM + foto berita & poster kampus lokal
 ├── admin/
-│   ├── dashboard.php            # Statistik ringkas kuota & pendaftar panitia
-│   ├── pendaftar.php            # Tabel pendaftar dengan filter & modal detail
-│   ├── verifikasi.php           # Workbench verifikasi berkas peserta
-│   └── pengumuman.php           # Rekap kelulusan & simulasi publikasi pengumuman
-├── index.php                    # Halaman Beranda PPDB
-├── panduan.php                  # Informasi jalur, kuota, syarat, dan jadwal lengkap
-├── pendaftaran.php              # Formulir pendaftaran multi-step interaktif
-├── cek-status.php               # Cek status pendaftaran & pengumuman kelulusan
-├── login.php                    # Halaman masuk (Calon Siswa / Panitia)
-└── register.php                 # Halaman registrasi akun baru calon siswa
+│   ├── berita.php             # Daftar berita kampus, filter, dan hapus (UI statis)
+│   ├── tambah-berita.php      # Halaman tambah berita baru (UI statis)
+│   └── edit-berita.php        # Halaman edit berita (UI statis)
+├── index.php                  # Beranda utama portal berita
+├── berita.php                 # Halaman detail berita
+├── kategori.php               # Indeks berita per kategori / fakultas / pencarian
+└── redaksi.php                # Informasi redaksi, kode etik, dan pedoman media
 ```
 
-## Menjalankan di Lokal (LAMPP / XAMPP)
+## Menjalankan di Lokal (LAMPP)
 
-1. Pastikan Apache pada LAMPP/XAMPP berjalan, lalu akses:
-   `http://localhost/ppdb/`
-2. File `assets/css/app.css` sudah dikompilasi sehingga tampilan langsung berjalan tanpa wajib menjalankan build terlebih dahulu.
+Akses langsung melalui Apache LAMPP:
+`http://localhost/ppdb/`
 
-## Pengembangan Tailwind CSS
-
-Jika Anda menambah atau mengubah class Tailwind di file `.php` atau `.js`, jalankan watcher agar `assets/css/app.css` terbarui otomatis:
+## Build Tailwind CSS (Jika Mengedit Class CSS)
 
 ```bash
 npm install
 npm run dev
 ```
 
-Untuk build produksi (minify):
+Untuk build produksi:
 
 ```bash
 npm run build
