@@ -5,6 +5,7 @@ $editId = preg_replace('/[^0-9]/', '', (string) ($_GET['id'] ?? '1')) ?: '1';
 
 $pageTitle = 'Edit Berita #' . $editId . ' (Admin UI Statis)';
 $adminPageSubtitle = 'Edit Berita Kampus (UI Statis)';
+$adminActiveTab = 'berita';
 $adminPrimaryLinkHref = url('admin/berita.php');
 $adminPrimaryLinkLabel = '← Daftar Berita';
 

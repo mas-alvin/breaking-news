@@ -3,6 +3,7 @@ require_once dirname(__DIR__) . '/config/app.php';
 
 $pageTitle = 'Tambah Berita Baru (Admin UI Statis)';
 $adminPageSubtitle = 'Tambah Berita Baru (UI Statis)';
+$adminActiveTab = 'berita';
 $adminPrimaryLinkHref = url('admin/berita.php');
 $adminPrimaryLinkLabel = '← Daftar Berita';
 

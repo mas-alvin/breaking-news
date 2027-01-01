@@ -1,5 +1,6 @@
 <?php
 $adminPageSubtitle = $adminPageSubtitle ?? 'Kelola Berita Kampus (UI Statis)';
+$adminActiveTab = $adminActiveTab ?? 'berita';
 $adminPrimaryLinkHref = $adminPrimaryLinkHref ?? url('admin/tambah-berita.php');
 $adminPrimaryLinkLabel = $adminPrimaryLinkLabel ?? '+ Tambah Berita';
 ?>
@@ -30,4 +31,30 @@ $adminPrimaryLinkLabel = $adminPrimaryLinkLabel ?? '+ Tambah Berita';
             </a>
         </div>
     </div>
+
+    <!-- Navigasi Antar-Modul Internal Admin (Sesuai Normalisasi DB) -->
+    <nav class="border-t border-gray-100 bg-gray-50" aria-label="Menu Modul Redaksi">
+        <div class="max-w-[1140px] mx-auto px-4 py-2 flex flex-wrap items-center gap-1.5 text-[11px] font-bold uppercase">
+            <a href="<?= e(url('admin/berita.php')) ?>"
+               class="px-3 py-1.5 border <?= $adminActiveTab === 'berita' ? 'bg-[#cc0000] text-white border-[#cc0000]' : 'bg-white text-gray-700 border-gray-200 hover:border-[#cc0000] hover:text-[#cc0000]' ?>">
+                Berita
+            </a>
+            <a href="<?= e(url('admin/kategori.php')) ?>"
+               class="px-3 py-1.5 border <?= $adminActiveTab === 'kategori' ? 'bg-[#cc0000] text-white border-[#cc0000]' : 'bg-white text-gray-700 border-gray-200 hover:border-[#cc0000] hover:text-[#cc0000]' ?>">
+                Kategori
+            </a>
+            <a href="<?= e(url('admin/unit.php')) ?>"
+               class="px-3 py-1.5 border <?= $adminActiveTab === 'unit' ? 'bg-[#cc0000] text-white border-[#cc0000]' : 'bg-white text-gray-700 border-gray-200 hover:border-[#cc0000] hover:text-[#cc0000]' ?>">
+                Unit &amp; Fakultas
+            </a>
+            <a href="<?= e(url('admin/poster.php')) ?>"
+               class="px-3 py-1.5 border <?= $adminActiveTab === 'poster' ? 'bg-[#cc0000] text-white border-[#cc0000]' : 'bg-white text-gray-700 border-gray-200 hover:border-[#cc0000] hover:text-[#cc0000]' ?>">
+                Poster Sidebar
+            </a>
+            <a href="<?= e(url('admin/topik.php')) ?>"
+               class="px-3 py-1.5 border <?= $adminActiveTab === 'topik' ? 'bg-[#cc0000] text-white border-[#cc0000]' : 'bg-white text-gray-700 border-gray-200 hover:border-[#cc0000] hover:text-[#cc0000]' ?>">
+                Topik Populer
+            </a>
+        </div>
+    </nav>
 </header>
