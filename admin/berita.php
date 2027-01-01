@@ -3,8 +3,10 @@ require_once dirname(__DIR__) . '/config/app.php';
 
 $pageTitle = 'Kelola Berita (Admin UI Statis)';
 $adminPageSubtitle = 'Kelola Berita Kampus (UI Statis)';
+$adminActiveTab = 'berita';
 $adminPrimaryLinkHref = url('admin/tambah-berita.php');
 $adminPrimaryLinkLabel = '+ Tambah Berita';
+$showDeleteModal = true;
 
 require_once dirname(__DIR__) . '/includes/head.php';
 require_once dirname(__DIR__) . '/includes/admin-header.php';
@@ -21,11 +23,11 @@ require_once dirname(__DIR__) . '/includes/admin-header.php';
     <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
         <div class="border border-gray-200 bg-white p-4">
             <div class="text-gray-500 uppercase font-bold tracking-wide">Total Berita di Daftar</div>
-            <div id="stat-total-berita" class="text-2xl font-extrabold text-gray-900 mt-1">6</div>
+            <div id="stat-total-data" class="text-2xl font-extrabold text-gray-900 mt-1">6</div>
         </div>
         <div class="border border-gray-200 bg-white p-4">
             <div class="text-gray-500 uppercase font-bold tracking-wide">Tampil di Kabar Spesial</div>
-            <div id="stat-kabar-spesial" class="text-2xl font-extrabold text-[#cc0000] mt-1">1</div>
+            <div id="stat-highlight-data" class="text-2xl font-extrabold text-[#cc0000] mt-1">1</div>
         </div>
         <div class="border border-gray-200 bg-gray-50 p-4">
             <div class="text-gray-500 uppercase font-bold tracking-wide">Mode Aplikasi</div>
@@ -33,7 +35,7 @@ require_once dirname(__DIR__) . '/includes/admin-header.php';
         </div>
     </section>
 
-    <!-- DAFTAR BERITA (READ / FILTER / LINK KE EDIT / DELETE) -->
+    <!-- DAFTAR BERITA (READ / FILTER / PAGINATION / LINK KE EDIT / DELETE) -->
     <section class="border border-gray-300 bg-white">
         <div class="px-5 py-3 bg-gray-50 border-b border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
             <h1 class="text-sm font-extrabold uppercase tracking-wide text-gray-900">
@@ -42,10 +44,10 @@ require_once dirname(__DIR__) . '/includes/admin-header.php';
 
             <div class="flex flex-wrap items-center gap-2 text-xs">
                 <input type="text"
-                       id="admin-search-berita"
+                       id="admin-search-input"
                        placeholder="Cari judul atau unit..."
                        class="border border-gray-300 px-3 py-1.5 w-48 sm:w-56 bg-white focus:outline-none focus:border-[#cc0000]">
-                <select id="admin-filter-kategori" class="border border-gray-300 px-2.5 py-1.5 bg-white">
+                <select id="admin-filter-1" class="border border-gray-300 px-2.5 py-1.5 bg-white">
                     <option value="">Semua Kategori</option>
                     <option value="Akademik">Akademik</option>
                     <option value="Kemahasiswaan">Kemahasiswaan</option>
@@ -55,7 +57,7 @@ require_once dirname(__DIR__) . '/includes/admin-header.php';
                     <option value="PMB UIM">PMB UIM</option>
                     <option value="Wisuda">Wisuda</option>
                 </select>
-                <select id="admin-filter-posisi" class="border border-gray-300 px-2.5 py-1.5 bg-white">
+                <select id="admin-filter-2" class="border border-gray-300 px-2.5 py-1.5 bg-white">
                     <option value="">Semua Posisi</option>
                     <option value="Hero Utama">Hero Utama</option>
                     <option value="Headlines">Headlines</option>
@@ -78,12 +80,12 @@ require_once dirname(__DIR__) . '/includes/admin-header.php';
                         <th class="py-3 px-4 text-right whitespace-nowrap">Aksi</th>
                     </tr>
                 </thead>
-                <tbody id="admin-berita-tbody" class="divide-y divide-gray-200">
-                    <tr data-berita-row
-                        data-judul="Rektor UIM Pamekasan Dorong Riset Terapan dan Akselerasi Layanan Akademik Digital di Tahun 2027"
-                        data-kategori="Akademik"
-                        data-unit="REKTORAT UIM"
-                        data-posisi="Hero Utama">
+                <tbody id="admin-crud-tbody" class="divide-y divide-gray-200">
+                    <tr data-crud-row
+                        data-item-label="Rektor UIM Pamekasan Dorong Riset Terapan dan Akselerasi Layanan Akademik Digital di Tahun 2027"
+                        data-search="Rektor UIM Pamekasan Dorong Riset Terapan dan Akselerasi Layanan Akademik Digital di Tahun 2027 REKTORAT UIM"
+                        data-filter-1="Akademik"
+                        data-filter-2="Hero Utama">
                         <td class="py-3 px-4 font-bold text-gray-500" data-col-no>1</td>
                         <td class="py-3 px-4">
                             <div class="flex items-start gap-3 min-w-[260px]">
@@ -111,11 +113,12 @@ require_once dirname(__DIR__) . '/includes/admin-header.php';
                         </td>
                     </tr>
 
-                    <tr data-berita-row
-                        data-judul="Pendaftaran Beasiswa Tahfidz dan KIP-Kuliah PMB UIM Gelombang I Tahun 2027 Resmi Dibuka"
-                        data-kategori="Beasiswa"
-                        data-unit="BEASISWA"
-                        data-posisi="Kabar Spesial">
+                    <tr data-crud-row
+                        data-highlight="1"
+                        data-item-label="Pendaftaran Beasiswa Tahfidz dan KIP-Kuliah PMB UIM Gelombang I Tahun 2027 Resmi Dibuka"
+                        data-search="Pendaftaran Beasiswa Tahfidz dan KIP-Kuliah PMB UIM Gelombang I Tahun 2027 Resmi Dibuka BEASISWA"
+                        data-filter-1="Beasiswa"
+                        data-filter-2="Kabar Spesial">
                         <td class="py-3 px-4 font-bold text-gray-500" data-col-no>2</td>
                         <td class="py-3 px-4">
                             <div class="flex items-start gap-3 min-w-[260px]">
@@ -143,11 +146,11 @@ require_once dirname(__DIR__) . '/includes/admin-header.php';
                         </td>
                     </tr>
 
-                    <tr data-berita-row
-                        data-judul="Tim Riset Fakultas Teknik UIM Kembangkan Alat Pengering Tembakau dan Garam Berbasis Surya"
-                        data-kategori="Riset"
-                        data-unit="FAKULTAS TEKNIK"
-                        data-posisi="Headlines">
+                    <tr data-crud-row
+                        data-item-label="Tim Riset Fakultas Teknik UIM Kembangkan Alat Pengering Tembakau dan Garam Berbasis Surya"
+                        data-search="Tim Riset Fakultas Teknik UIM Kembangkan Alat Pengering Tembakau dan Garam Berbasis Surya FAKULTAS TEKNIK"
+                        data-filter-1="Riset"
+                        data-filter-2="Headlines">
                         <td class="py-3 px-4 font-bold text-gray-500" data-col-no>3</td>
                         <td class="py-3 px-4">
                             <div class="flex items-start gap-3 min-w-[260px]">
@@ -175,11 +178,11 @@ require_once dirname(__DIR__) . '/includes/admin-header.php';
                         </td>
                     </tr>
 
-                    <tr data-berita-row
-                        data-judul="Fakultas Ekonomi dan Bisnis UIM Gelar Seminar Nasional Kewirausahaan Santri Digital 2027"
-                        data-kategori="Fakultas"
-                        data-unit="FAKULTAS EKONOMI &amp; BISNIS"
-                        data-posisi="Headlines">
+                    <tr data-crud-row
+                        data-item-label="Fakultas Ekonomi dan Bisnis UIM Gelar Seminar Nasional Kewirausahaan Santri Digital 2027"
+                        data-search="Fakultas Ekonomi dan Bisnis UIM Gelar Seminar Nasional Kewirausahaan Santri Digital 2027 FAKULTAS EKONOMI BISNIS"
+                        data-filter-1="Fakultas"
+                        data-filter-2="Headlines">
                         <td class="py-3 px-4 font-bold text-gray-500" data-col-no>4</td>
                         <td class="py-3 px-4">
                             <div class="flex items-start gap-3 min-w-[260px]">
@@ -207,11 +210,11 @@ require_once dirname(__DIR__) . '/includes/admin-header.php';
                         </td>
                     </tr>
 
-                    <tr data-berita-row
-                        data-judul="Expo UKM UIM Pamekasan Tarik Ratusan Mahasiswa Baru Aktif Berorganisasi"
-                        data-kategori="Kemahasiswaan"
-                        data-unit="BEM &amp; UKM"
-                        data-posisi="Berita Terbaru">
+                    <tr data-crud-row
+                        data-item-label="Expo UKM UIM Pamekasan Tarik Ratusan Mahasiswa Baru Aktif Berorganisasi"
+                        data-search="Expo UKM UIM Pamekasan Tarik Ratusan Mahasiswa Baru Aktif Berorganisasi BEM UKM"
+                        data-filter-1="Kemahasiswaan"
+                        data-filter-2="Berita Terbaru">
                         <td class="py-3 px-4 font-bold text-gray-500" data-col-no>5</td>
                         <td class="py-3 px-4">
                             <div class="flex items-start gap-3 min-w-[260px]">
@@ -239,11 +242,11 @@ require_once dirname(__DIR__) . '/includes/admin-header.php';
                         </td>
                     </tr>
 
-                    <tr data-berita-row
-                        data-judul="Jadwal Yudisium dan Pengukuhan Wisuda Sarjana UIM Periode Awal 2027 Diumumkan"
-                        data-kategori="Wisuda"
-                        data-unit="FKIP UIM"
-                        data-posisi="Berita Terbaru">
+                    <tr data-crud-row
+                        data-item-label="Jadwal Yudisium dan Pengukuhan Wisuda Sarjana UIM Periode Awal 2027 Diumumkan"
+                        data-search="Jadwal Yudisium dan Pengukuhan Wisuda Sarjana UIM Periode Awal 2027 Diumumkan FKIP UIM"
+                        data-filter-1="Wisuda"
+                        data-filter-2="Berita Terbaru">
                         <td class="py-3 px-4 font-bold text-gray-500" data-col-no>6</td>
                         <td class="py-3 px-4">
                             <div class="flex items-start gap-3 min-w-[260px]">
@@ -274,30 +277,12 @@ require_once dirname(__DIR__) . '/includes/admin-header.php';
             </table>
         </div>
 
-        <div id="admin-berita-empty" class="hidden p-6 text-center text-xs text-gray-500">
-            Tidak ada berita yang cocok dengan filter pencarian.
+        <div id="admin-crud-empty" class="hidden p-6 text-center text-xs text-gray-500">
+            Tidak ada data yang cocok dengan filter pencarian.
         </div>
+
+        <?php require dirname(__DIR__) . '/includes/admin-pagination.php'; ?>
     </section>
 </main>
-
-<!-- Modal Konfirmasi Hapus -->
-<div id="delete-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-    <div class="bg-white border border-gray-300 max-w-md w-full p-5 space-y-4">
-        <div class="border-b border-gray-200 pb-2">
-            <h2 class="text-sm font-extrabold uppercase text-gray-900">Konfirmasi Hapus Berita</h2>
-        </div>
-        <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">
-            Apakah Anda yakin ingin menghapus berita: <strong id="delete-modal-title" class="text-gray-900"></strong>?
-        </p>
-        <div class="flex justify-end gap-2 pt-2">
-            <button type="button" id="delete-cancel-btn" class="px-4 py-2 border border-gray-300 text-xs font-bold text-gray-700 hover:bg-gray-100 cursor-pointer">
-                Batal
-            </button>
-            <button type="button" id="delete-confirm-btn" class="px-4 py-2 bg-[#cc0000] hover:bg-[#990000] text-white text-xs font-bold cursor-pointer">
-                Ya, Hapus
-            </button>
-        </div>
-    </div>
-</div>
 
 <?php require_once dirname(__DIR__) . '/includes/admin-footer.php'; ?>
