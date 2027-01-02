@@ -1,5 +1,10 @@
 <?php
 require_once dirname(__DIR__) . '/config/app.php';
+require_once dirname(__DIR__) . '/config/koneksi.php';
+require_once dirname(__DIR__) . '/config/fungsi.php';
+
+wajib_login();
+$flash = get_flash();
 
 $pageTitle = 'Kelola Berita (Admin UI Statis)';
 $adminPageSubtitle = 'Kelola Berita Kampus (UI Statis)';
@@ -14,8 +19,8 @@ require_once dirname(__DIR__) . '/includes/admin-header.php';
 
 <main class="max-w-[1140px] mx-auto px-4 py-6 space-y-6">
     <!-- Banner Feedback Aksi Statis -->
-    <div id="crud-feedback-banner" class="hidden border px-4 py-3 text-xs flex items-center justify-between gap-3">
-        <span id="crud-feedback-text" class="font-semibold"></span>
+    <div id="crud-feedback-banner" class="<?= $flash ? '' : 'hidden ' ?>border px-4 py-3 text-xs flex items-center justify-between gap-3 <?= ($flash['tipe'] ?? '') === 'danger' ? 'bg-red-50 border-red-300 text-[#990000]' : 'bg-emerald-50 border-emerald-300 text-emerald-900' ?>">
+        <span id="crud-feedback-text" class="font-semibold"><?= e($flash['pesan'] ?? '') ?></span>
         <button type="button" id="crud-feedback-close" class="font-bold text-sm leading-none cursor-pointer">&times;</button>
     </div>
 

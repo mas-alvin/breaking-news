@@ -1,5 +1,9 @@
 <?php
 require_once dirname(__DIR__) . '/config/app.php';
+require_once dirname(__DIR__) . '/config/koneksi.php';
+require_once dirname(__DIR__) . '/config/fungsi.php';
+
+wajib_login();
 
 $editId = preg_replace('/[^0-9]/', '', (string) ($_GET['id'] ?? '1')) ?: '1';
 

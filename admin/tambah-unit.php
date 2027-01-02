@@ -1,5 +1,9 @@
 <?php
 require_once dirname(__DIR__) . '/config/app.php';
+require_once dirname(__DIR__) . '/config/koneksi.php';
+require_once dirname(__DIR__) . '/config/fungsi.php';
+
+wajib_login();
 
 $pageTitle = 'Tambah Unit & Fakultas (Admin UI Statis)';
 $adminPageSubtitle = 'Tambah Unit & Fakultas UIM (UI Statis)';

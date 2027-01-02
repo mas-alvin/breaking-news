@@ -4,6 +4,7 @@
 @source "../../berita.php";
 @source "../../kategori.php";
 @source "../../redaksi.php";
+@source "../../login.php";
 @source "../../admin/**/*.php";
 @source "../../includes/**/*.php";
 @source "../../assets/js/**/*.js";
