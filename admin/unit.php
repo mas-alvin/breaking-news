@@ -5,60 +5,128 @@ require_once dirname(__DIR__) . '/config/fungsi.php';
 
 wajib_login();
 
-$pageTitle = 'Kelola Unit & Fakultas (Admin UI Statis)';
-$adminPageSubtitle = 'Kelola Unit & Fakultas UIM (UI Statis)';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['hapus_id'])) {
+    $hapusId = (int) $_POST['hapus_id'];
+    $cekBerita = mysqli_query($koneksi, "SELECT COUNT(*) AS jml FROM berita WHERE unit_id = $hapusId");
+    $dataCek = $cekBerita ? mysqli_fetch_assoc($cekBerita) : ['jml' => 0];
+
+    if ((int) $dataCek['jml'] > 0) {
+        set_flash('Unit tidak dapat dihapus karena masih digunakan oleh berita.', 'danger');
+    } else {
+        mysqli_query($koneksi, "DELETE FROM unit_kampus WHERE id = $hapusId");
+        set_flash('Unit kampus berhasil dihapus.', 'danger');
+    }
+
+    header('Location: ' . url('admin/unit.php'));
+    exit;
+}
+
+$flash = get_flash();
+$q = trim($_GET['q'] ?? '');
+$f1 = trim($_GET['f1'] ?? '');
+$perPage = (int) ($_GET['per_page'] ?? 5);
+if (!in_array($perPage, [3, 5, 10], true)) {
+    $perPage = 5;
+}
+$page = max(1, (int) ($_GET['page'] ?? 1));
+
+$statHasil = mysqli_query($koneksi, "SELECT COUNT(*) AS total_all, SUM(CASE WHEN jenis = 'fakultas' THEN 1 ELSE 0 END) AS total_fakultas FROM unit_kampus");
+$statRow = $statHasil ? mysqli_fetch_assoc($statHasil) : ['total_all' => 0, 'total_fakultas' => 0];
+
+$where = 'WHERE 1=1';
+if ($q !== '') {
+    $safeQ = mysqli_real_escape_string($koneksi, $q);
+    $where .= " AND (nama LIKE '%$safeQ%' OR slug LIKE '%$safeQ%' OR singkatan LIKE '%$safeQ%')";
+}
+if (in_array($f1, ['rektorat', 'fakultas', 'lembaga', 'ormawa'], true)) {
+    $safeF1 = mysqli_real_escape_string($koneksi, $f1);
+    $where .= " AND jenis = '$safeF1'";
+}
+
+$countHasil = mysqli_query($koneksi, "SELECT COUNT(*) AS total FROM unit_kampus $where");
+$countRow = $countHasil ? mysqli_fetch_assoc($countHasil) : ['total' => 0];
+$totalMatched = (int) $countRow['total'];
+$totalPages = max(1, (int) ceil($totalMatched / $perPage));
+if ($page > $totalPages) {
+    $page = $totalPages;
+}
+$offset = ($page - 1) * $perPage;
+
+$daftarUnit = [];
+$hasil = mysqli_query($koneksi, "SELECT * FROM unit_kampus $where ORDER BY id ASC LIMIT $perPage OFFSET $offset");
+if ($hasil) {
+    while ($row = mysqli_fetch_assoc($hasil)) {
+        $daftarUnit[] = $row;
+    }
+}
+
+$serverPagination = [
+    'total' => $totalMatched,
+    'per_page' => $perPage,
+    'page' => $page,
+    'total_pages' => $totalPages,
+    'query' => [
+        'q' => $q,
+        'f1' => $f1,
+        'per_page' => $perPage,
+    ],
+];
+
+$pageTitle = 'Kelola Unit & Fakultas (Admin)';
+$adminPageSubtitle = 'Kelola Unit & Fakultas UIM';
 $adminActiveTab = 'unit';
 $adminPrimaryLinkHref = url('admin/tambah-unit.php');
 $adminPrimaryLinkLabel = '+ Tambah Unit';
 $showDeleteModal = true;
+$deleteActionUrl = url('admin/unit.php');
 
 require_once dirname(__DIR__) . '/includes/head.php';
 require_once dirname(__DIR__) . '/includes/admin-header.php';
 ?>
 
 <main class="max-w-[1140px] mx-auto px-4 py-6 space-y-6">
-    <!-- Banner Feedback Aksi Statis -->
-    <div id="crud-feedback-banner" class="hidden border px-4 py-3 text-xs flex items-center justify-between gap-3">
-        <span id="crud-feedback-text" class="font-semibold"></span>
+    <div id="crud-feedback-banner" class="<?= $flash ? '' : 'hidden ' ?>border px-4 py-3 text-xs flex items-center justify-between gap-3 <?= ($flash['tipe'] ?? '') === 'danger' ? 'bg-red-50 border-red-300 text-[#990000]' : 'bg-emerald-50 border-emerald-300 text-emerald-900' ?>">
+        <span id="crud-feedback-text" class="font-semibold"><?= e($flash['pesan'] ?? '') ?></span>
         <button type="button" id="crud-feedback-close" class="font-bold text-sm leading-none cursor-pointer">&times;</button>
     </div>
 
-    <!-- Ringkasan Angka Unit -->
     <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
         <div class="border border-gray-200 bg-white p-4">
             <div class="text-gray-500 uppercase font-bold tracking-wide">Total Unit Kampus</div>
-            <div id="stat-total-data" class="text-2xl font-extrabold text-gray-900 mt-1">11</div>
+            <div class="text-2xl font-extrabold text-gray-900 mt-1"><?= e((string) ($statRow['total_all'] ?? 0)) ?></div>
         </div>
         <div class="border border-gray-200 bg-white p-4">
             <div class="text-gray-500 uppercase font-bold tracking-wide">Unit Fakultas</div>
-            <div id="stat-highlight-data" class="text-2xl font-extrabold text-[#cc0000] mt-1">7</div>
+            <div class="text-2xl font-extrabold text-[#cc0000] mt-1"><?= e((string) ($statRow['total_fakultas'] ?? 0)) ?></div>
         </div>
         <div class="border border-gray-200 bg-gray-50 p-4">
-            <div class="text-gray-500 uppercase font-bold tracking-wide">Tabel Database Terkait</div>
-            <div class="text-sm font-extrabold text-gray-900 mt-1.5 font-mono">unit_kampus</div>
+            <div class="text-gray-500 uppercase font-bold tracking-wide">Tabel Database</div>
+            <div class="text-sm font-extrabold text-gray-900 mt-1.5 font-mono">unit_kampus (MySQL)</div>
         </div>
     </section>
 
-    <!-- DAFTAR UNIT & FAKULTAS -->
     <section class="border border-gray-300 bg-white">
         <div class="px-5 py-3 bg-gray-50 border-b border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
             <h1 class="text-sm font-extrabold uppercase tracking-wide text-gray-900">
                 Daftar Unit &amp; Fakultas UIM
             </h1>
 
-            <div class="flex flex-wrap items-center gap-2 text-xs">
+            <form method="get" action="<?= e(url('admin/unit.php')) ?>" class="flex flex-wrap items-center gap-2 text-xs">
+                <input type="hidden" name="per_page" value="<?= e((string) $perPage) ?>">
                 <input type="text"
-                       id="admin-search-input"
+                       name="q"
+                       value="<?= e($q) ?>"
                        placeholder="Cari nama unit atau slug..."
                        class="border border-gray-300 px-3 py-1.5 w-48 sm:w-56 bg-white focus:outline-none focus:border-[#cc0000]">
-                <select id="admin-filter-1" class="border border-gray-300 px-2.5 py-1.5 bg-white">
+                <select name="f1" onchange="this.form.submit()" class="border border-gray-300 px-2.5 py-1.5 bg-white">
                     <option value="">Semua Jenis Unit</option>
-                    <option value="fakultas">Fakultas</option>
-                    <option value="rektorat">Rektorat</option>
-                    <option value="lembaga">Lembaga / UPT</option>
-                    <option value="ormawa">Ormawa</option>
+                    <option value="fakultas" <?= $f1 === 'fakultas' ? 'selected' : '' ?>>Fakultas</option>
+                    <option value="rektorat" <?= $f1 === 'rektorat' ? 'selected' : '' ?>>Rektorat</option>
+                    <option value="lembaga" <?= $f1 === 'lembaga' ? 'selected' : '' ?>>Lembaga / UPT</option>
+                    <option value="ormawa" <?= $f1 === 'ormawa' ? 'selected' : '' ?>>Ormawa</option>
                 </select>
-            </div>
+                <button type="submit" class="px-3 py-1.5 bg-[#cc0000] text-white font-bold cursor-pointer">Cari</button>
+            </form>
         </div>
 
         <div class="overflow-x-auto">
@@ -72,134 +140,43 @@ require_once dirname(__DIR__) . '/includes/admin-header.php';
                         <th class="py-3 px-4 text-right">Aksi</th>
                     </tr>
                 </thead>
-                <tbody id="admin-crud-tbody" class="divide-y divide-gray-200">
-                    <tr data-crud-row data-highlight="0" data-item-label="Rektorat UIM" data-search="Rektorat UIM rektorat" data-filter-1="rektorat">
-                        <td class="py-3 px-4 font-bold text-gray-500" data-col-no>1</td>
-                        <td class="py-3 px-4 font-bold text-gray-900">Rektorat UIM</td>
-                        <td class="py-3 px-4 font-mono text-gray-600">rektorat</td>
-                        <td class="py-3 px-4"><span class="inline-block px-2 py-0.5 text-[11px] font-bold bg-red-50 text-[#cc0000] border border-red-200 uppercase">Rektorat</span></td>
-                        <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
-                            <a href="<?= e(url('admin/edit-unit.php?id=1')) ?>" class="inline-block px-2.5 py-1 border border-gray-300 font-bold text-gray-700 hover:border-gray-900">Edit</a>
-                            <button type="button" data-btn-delete class="px-2.5 py-1 border border-red-200 font-bold text-[#cc0000] hover:bg-[#cc0000] hover:text-white cursor-pointer">Hapus</button>
-                        </td>
-                    </tr>
-
-                    <tr data-crud-row data-highlight="1" data-item-label="Fakultas Teknik" data-search="Fakultas Teknik teknik" data-filter-1="fakultas">
-                        <td class="py-3 px-4 font-bold text-gray-500" data-col-no>2</td>
-                        <td class="py-3 px-4 font-bold text-gray-900">Fakultas Teknik</td>
-                        <td class="py-3 px-4 font-mono text-gray-600">teknik</td>
-                        <td class="py-3 px-4"><span class="inline-block px-2 py-0.5 text-[11px] font-bold bg-gray-100 text-gray-800 border border-gray-300 uppercase">Fakultas</span></td>
-                        <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
-                            <a href="<?= e(url('admin/edit-unit.php?id=2')) ?>" class="inline-block px-2.5 py-1 border border-gray-300 font-bold text-gray-700 hover:border-gray-900">Edit</a>
-                            <button type="button" data-btn-delete class="px-2.5 py-1 border border-red-200 font-bold text-[#cc0000] hover:bg-[#cc0000] hover:text-white cursor-pointer">Hapus</button>
-                        </td>
-                    </tr>
-
-                    <tr data-crud-row data-highlight="1" data-item-label="Fakultas Agama Islam" data-search="Fakultas Agama Islam fai" data-filter-1="fakultas">
-                        <td class="py-3 px-4 font-bold text-gray-500" data-col-no>3</td>
-                        <td class="py-3 px-4 font-bold text-gray-900">Fakultas Agama Islam</td>
-                        <td class="py-3 px-4 font-mono text-gray-600">fai</td>
-                        <td class="py-3 px-4"><span class="inline-block px-2 py-0.5 text-[11px] font-bold bg-gray-100 text-gray-800 border border-gray-300 uppercase">Fakultas</span></td>
-                        <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
-                            <a href="<?= e(url('admin/edit-unit.php?id=3')) ?>" class="inline-block px-2.5 py-1 border border-gray-300 font-bold text-gray-700 hover:border-gray-900">Edit</a>
-                            <button type="button" data-btn-delete class="px-2.5 py-1 border border-red-200 font-bold text-[#cc0000] hover:bg-[#cc0000] hover:text-white cursor-pointer">Hapus</button>
-                        </td>
-                    </tr>
-
-                    <tr data-crud-row data-highlight="1" data-item-label="Fakultas Ekonomi &amp; Bisnis" data-search="Fakultas Ekonomi Bisnis feb" data-filter-1="fakultas">
-                        <td class="py-3 px-4 font-bold text-gray-500" data-col-no>4</td>
-                        <td class="py-3 px-4 font-bold text-gray-900">Fakultas Ekonomi &amp; Bisnis</td>
-                        <td class="py-3 px-4 font-mono text-gray-600">feb</td>
-                        <td class="py-3 px-4"><span class="inline-block px-2 py-0.5 text-[11px] font-bold bg-gray-100 text-gray-800 border border-gray-300 uppercase">Fakultas</span></td>
-                        <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
-                            <a href="<?= e(url('admin/edit-unit.php?id=4')) ?>" class="inline-block px-2.5 py-1 border border-gray-300 font-bold text-gray-700 hover:border-gray-900">Edit</a>
-                            <button type="button" data-btn-delete class="px-2.5 py-1 border border-red-200 font-bold text-[#cc0000] hover:bg-[#cc0000] hover:text-white cursor-pointer">Hapus</button>
-                        </td>
-                    </tr>
-
-                    <tr data-crud-row data-highlight="1" data-item-label="Fakultas Pertanian" data-search="Fakultas Pertanian pertanian" data-filter-1="fakultas">
-                        <td class="py-3 px-4 font-bold text-gray-500" data-col-no>5</td>
-                        <td class="py-3 px-4 font-bold text-gray-900">Fakultas Pertanian</td>
-                        <td class="py-3 px-4 font-mono text-gray-600">pertanian</td>
-                        <td class="py-3 px-4"><span class="inline-block px-2 py-0.5 text-[11px] font-bold bg-gray-100 text-gray-800 border border-gray-300 uppercase">Fakultas</span></td>
-                        <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
-                            <a href="<?= e(url('admin/edit-unit.php?id=5')) ?>" class="inline-block px-2.5 py-1 border border-gray-300 font-bold text-gray-700 hover:border-gray-900">Edit</a>
-                            <button type="button" data-btn-delete class="px-2.5 py-1 border border-red-200 font-bold text-[#cc0000] hover:bg-[#cc0000] hover:text-white cursor-pointer">Hapus</button>
-                        </td>
-                    </tr>
-
-                    <tr data-crud-row data-highlight="1" data-item-label="Fakultas Hukum" data-search="Fakultas Hukum hukum" data-filter-1="fakultas">
-                        <td class="py-3 px-4 font-bold text-gray-500" data-col-no>6</td>
-                        <td class="py-3 px-4 font-bold text-gray-900">Fakultas Hukum</td>
-                        <td class="py-3 px-4 font-mono text-gray-600">hukum</td>
-                        <td class="py-3 px-4"><span class="inline-block px-2 py-0.5 text-[11px] font-bold bg-gray-100 text-gray-800 border border-gray-300 uppercase">Fakultas</span></td>
-                        <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
-                            <a href="<?= e(url('admin/edit-unit.php?id=6')) ?>" class="inline-block px-2.5 py-1 border border-gray-300 font-bold text-gray-700 hover:border-gray-900">Edit</a>
-                            <button type="button" data-btn-delete class="px-2.5 py-1 border border-red-200 font-bold text-[#cc0000] hover:bg-[#cc0000] hover:text-white cursor-pointer">Hapus</button>
-                        </td>
-                    </tr>
-
-                    <tr data-crud-row data-highlight="1" data-item-label="Fakultas Keguruan (FKIP)" data-search="Fakultas Keguruan FKIP fkip" data-filter-1="fakultas">
-                        <td class="py-3 px-4 font-bold text-gray-500" data-col-no>7</td>
-                        <td class="py-3 px-4 font-bold text-gray-900">Fakultas Keguruan (FKIP)</td>
-                        <td class="py-3 px-4 font-mono text-gray-600">fkip</td>
-                        <td class="py-3 px-4"><span class="inline-block px-2 py-0.5 text-[11px] font-bold bg-gray-100 text-gray-800 border border-gray-300 uppercase">Fakultas</span></td>
-                        <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
-                            <a href="<?= e(url('admin/edit-unit.php?id=7')) ?>" class="inline-block px-2.5 py-1 border border-gray-300 font-bold text-gray-700 hover:border-gray-900">Edit</a>
-                            <button type="button" data-btn-delete class="px-2.5 py-1 border border-red-200 font-bold text-[#cc0000] hover:bg-[#cc0000] hover:text-white cursor-pointer">Hapus</button>
-                        </td>
-                    </tr>
-
-                    <tr data-crud-row data-highlight="1" data-item-label="Fakultas MIPA" data-search="Fakultas MIPA mipa" data-filter-1="fakultas">
-                        <td class="py-3 px-4 font-bold text-gray-500" data-col-no>8</td>
-                        <td class="py-3 px-4 font-bold text-gray-900">Fakultas MIPA</td>
-                        <td class="py-3 px-4 font-mono text-gray-600">mipa</td>
-                        <td class="py-3 px-4"><span class="inline-block px-2 py-0.5 text-[11px] font-bold bg-gray-100 text-gray-800 border border-gray-300 uppercase">Fakultas</span></td>
-                        <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
-                            <a href="<?= e(url('admin/edit-unit.php?id=8')) ?>" class="inline-block px-2.5 py-1 border border-gray-300 font-bold text-gray-700 hover:border-gray-900">Edit</a>
-                            <button type="button" data-btn-delete class="px-2.5 py-1 border border-red-200 font-bold text-[#cc0000] hover:bg-[#cc0000] hover:text-white cursor-pointer">Hapus</button>
-                        </td>
-                    </tr>
-
-                    <tr data-crud-row data-highlight="0" data-item-label="LPPM UIM" data-search="LPPM UIM lppm" data-filter-1="lembaga">
-                        <td class="py-3 px-4 font-bold text-gray-500" data-col-no>9</td>
-                        <td class="py-3 px-4 font-bold text-gray-900">LPPM UIM</td>
-                        <td class="py-3 px-4 font-mono text-gray-600">lppm</td>
-                        <td class="py-3 px-4"><span class="inline-block px-2 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase">Lembaga</span></td>
-                        <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
-                            <a href="<?= e(url('admin/edit-unit.php?id=9')) ?>" class="inline-block px-2.5 py-1 border border-gray-300 font-bold text-gray-700 hover:border-gray-900">Edit</a>
-                            <button type="button" data-btn-delete class="px-2.5 py-1 border border-red-200 font-bold text-[#cc0000] hover:bg-[#cc0000] hover:text-white cursor-pointer">Hapus</button>
-                        </td>
-                    </tr>
-
-                    <tr data-crud-row data-highlight="0" data-item-label="BEM &amp; UKM UIM" data-search="BEM UKM UIM bem" data-filter-1="ormawa">
-                        <td class="py-3 px-4 font-bold text-gray-500" data-col-no>10</td>
-                        <td class="py-3 px-4 font-bold text-gray-900">BEM &amp; UKM UIM</td>
-                        <td class="py-3 px-4 font-mono text-gray-600">bem-ukm</td>
-                        <td class="py-3 px-4"><span class="inline-block px-2 py-0.5 text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 uppercase">Ormawa</span></td>
-                        <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
-                            <a href="<?= e(url('admin/edit-unit.php?id=10')) ?>" class="inline-block px-2.5 py-1 border border-gray-300 font-bold text-gray-700 hover:border-gray-900">Edit</a>
-                            <button type="button" data-btn-delete class="px-2.5 py-1 border border-red-200 font-bold text-[#cc0000] hover:bg-[#cc0000] hover:text-white cursor-pointer">Hapus</button>
-                        </td>
-                    </tr>
-
-                    <tr data-crud-row data-highlight="0" data-item-label="Panitia PMB UIM" data-search="Panitia PMB UIM pmb" data-filter-1="lembaga">
-                        <td class="py-3 px-4 font-bold text-gray-500" data-col-no>11</td>
-                        <td class="py-3 px-4 font-bold text-gray-900">Panitia PMB UIM</td>
-                        <td class="py-3 px-4 font-mono text-gray-600">pmb-uim</td>
-                        <td class="py-3 px-4"><span class="inline-block px-2 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase">Lembaga</span></td>
-                        <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
-                            <a href="<?= e(url('admin/edit-unit.php?id=11')) ?>" class="inline-block px-2.5 py-1 border border-gray-300 font-bold text-gray-700 hover:border-gray-900">Edit</a>
-                            <button type="button" data-btn-delete class="px-2.5 py-1 border border-red-200 font-bold text-[#cc0000] hover:bg-[#cc0000] hover:text-white cursor-pointer">Hapus</button>
-                        </td>
-                    </tr>
+                <tbody id="admin-crud-tbody" data-server-crud class="divide-y divide-gray-200">
+                    <?php $no = $offset + 1; ?>
+                    <?php foreach ($daftarUnit as $unit): ?>
+                        <?php
+                        $badgeClass = match ($unit['jenis']) {
+                            'rektorat' => 'bg-red-50 text-[#cc0000] border-red-200',
+                            'lembaga' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                            'ormawa' => 'bg-amber-50 text-amber-800 border-amber-200',
+                            default => 'bg-gray-100 text-gray-800 border-gray-300',
+                        };
+                        ?>
+                        <tr data-crud-row
+                            data-item-id="<?= e((string) $unit['id']) ?>"
+                            data-item-label="<?= e($unit['nama']) ?>">
+                            <td class="py-3 px-4 font-bold text-gray-500"><?= e((string) $no++) ?></td>
+                            <td class="py-3 px-4 font-bold text-gray-900"><?= e($unit['nama']) ?></td>
+                            <td class="py-3 px-4 font-mono text-gray-600"><?= e($unit['slug']) ?></td>
+                            <td class="py-3 px-4">
+                                <span class="inline-block px-2 py-0.5 text-[11px] font-bold border uppercase <?= e($badgeClass) ?>">
+                                    <?= e($unit['jenis']) ?>
+                                </span>
+                            </td>
+                            <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
+                                <a href="<?= e(url('admin/edit-unit.php?id=' . $unit['id'])) ?>" class="inline-block px-2.5 py-1 border border-gray-300 font-bold text-gray-700 hover:border-gray-900">Edit</a>
+                                <button type="button" data-btn-delete class="px-2.5 py-1 border border-red-200 font-bold text-[#cc0000] hover:bg-[#cc0000] hover:text-white cursor-pointer">Hapus</button>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
                 </tbody>
             </table>
         </div>
 
-        <div id="admin-crud-empty" class="hidden p-6 text-center text-xs text-gray-500">
-            Tidak ada unit kampus yang cocok dengan filter pencarian.
-        </div>
+        <?php if (count($daftarUnit) === 0): ?>
+            <div class="p-6 text-center text-xs text-gray-500">
+                Tidak ada unit kampus yang cocok dengan filter pencarian.
+            </div>
+        <?php endif; ?>
 
         <?php require dirname(__DIR__) . '/includes/admin-pagination.php'; ?>
     </section>

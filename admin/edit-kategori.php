@@ -5,22 +5,59 @@ require_once dirname(__DIR__) . '/config/fungsi.php';
 
 wajib_login();
 
-$editId = preg_replace('/[^0-9]/', '', (string) ($_GET['id'] ?? '1')) ?: '1';
+$editId = (int) ($_GET['id'] ?? $_POST['id'] ?? 0);
+$hasil = mysqli_query($koneksi, "SELECT * FROM kategori WHERE id = $editId LIMIT 1");
+$kategori = $hasil ? mysqli_fetch_assoc($hasil) : null;
 
-$pageTitle = 'Edit Kategori #' . $editId . ' (Admin UI Statis)';
-$adminPageSubtitle = 'Edit Kategori Berita (UI Statis)';
+if (!$kategori) {
+    set_flash('Data kategori tidak ditemukan.', 'danger');
+    header('Location: ' . url('admin/kategori.php'));
+    exit;
+}
+
+$formError = '';
+$valId = $kategori['id'];
+$valNama = $kategori['nama'];
+$valSlug = $kategori['slug'];
+$valUrutan = (string) $kategori['urutan'];
+$valTampilMenu = $kategori['tampil_di_menu'];
+$valDeskripsi = $kategori['deskripsi'];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $valNama = trim($_POST['nama'] ?? '');
+    $rawSlug = trim($_POST['slug'] ?? '');
+    $valSlug = buat_slug($rawSlug !== '' ? $rawSlug : $valNama);
+    $valUrutan = (string) max(1, (int) ($_POST['urutan'] ?? 1));
+    $valTampilMenu = ($_POST['tampil_di_menu'] ?? 'Ya') === 'Tidak' ? 'Tidak' : 'Ya';
+    $valDeskripsi = trim($_POST['deskripsi'] ?? '');
+
+    if ($valNama === '' || $valSlug === '') {
+        $formError = 'Nama kategori dan slug wajib diisi.';
+    } else {
+        $safeNama = mysqli_real_escape_string($koneksi, $valNama);
+        $safeSlug = mysqli_real_escape_string($koneksi, $valSlug);
+        $safeUrutan = (int) $valUrutan;
+        $safeMenu = mysqli_real_escape_string($koneksi, $valTampilMenu);
+        $safeDesk = mysqli_real_escape_string($koneksi, $valDeskripsi);
+
+        $sql = "UPDATE kategori SET nama = '$safeNama', slug = '$safeSlug', tampil_di_menu = '$safeMenu', urutan = $safeUrutan, deskripsi = '$safeDesk' WHERE id = $editId";
+        if (mysqli_query($koneksi, $sql)) {
+            set_flash('Perubahan kategori "' . $valNama . '" berhasil disimpan.', 'success');
+            header('Location: ' . url('admin/kategori.php'));
+            exit;
+        }
+        $formError = 'Gagal memperbarui kategori (slug mungkin sudah digunakan).';
+    }
+}
+
+$pageTitle = 'Edit Kategori #' . $editId . ' (Admin)';
+$adminPageSubtitle = 'Edit Kategori Berita';
 $adminActiveTab = 'kategori';
 $adminPrimaryLinkHref = url('admin/kategori.php');
 $adminPrimaryLinkLabel = '← Daftar Kategori';
 
-// Nilai statis hardcode — pada tahap backend diganti query SELECT * FROM kategori WHERE id = ?
 $formMode = 'edit';
 $formHeading = 'Edit Kategori (ID #' . $editId . ')';
-$valNama = 'Akademik';
-$valSlug = 'akademik';
-$valUrutan = '2';
-$valTampilMenu = 'Ya';
-$valDeskripsi = 'Berita perkuliahan, KRS, kalender akademik, dan mutu prodi UIM';
 
 require_once dirname(__DIR__) . '/includes/head.php';
 require_once dirname(__DIR__) . '/includes/admin-header.php';

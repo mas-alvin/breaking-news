@@ -37,8 +37,10 @@
 
         const deleteModal = document.getElementById('delete-modal');
         const deleteModalTitle = document.getElementById('delete-modal-title');
+        const deleteModalId = document.getElementById('delete-modal-id');
         const deleteCancelBtn = document.getElementById('delete-cancel-btn');
         const deleteConfirmBtn = document.getElementById('delete-confirm-btn');
+        const isServerCrud = tbody.hasAttribute('data-server-crud');
 
         let pendingDeleteRow = null;
         let currentPage = 1;
@@ -154,6 +156,9 @@
             if (deleteModalTitle) {
                 deleteModalTitle.textContent = row.getAttribute('data-item-label') || 'Item ini';
             }
+            if (deleteModalId) {
+                deleteModalId.value = row.getAttribute('data-item-id') || '';
+            }
             deleteModal.classList.remove('hidden');
         });
 
@@ -164,47 +169,49 @@
             });
         }
 
-        if (deleteConfirmBtn && deleteModal) {
-            deleteConfirmBtn.addEventListener('click', function () {
-                if (pendingDeleteRow) {
-                    const deletedLabel = pendingDeleteRow.getAttribute('data-item-label') || 'Data';
-                    pendingDeleteRow.remove();
-                    pendingDeleteRow = null;
-                    refreshStats();
+        if (!isServerCrud) {
+            if (deleteConfirmBtn && deleteModal) {
+                deleteConfirmBtn.addEventListener('click', function () {
+                    if (pendingDeleteRow) {
+                        const deletedLabel = pendingDeleteRow.getAttribute('data-item-label') || 'Data';
+                        pendingDeleteRow.remove();
+                        pendingDeleteRow = null;
+                        refreshStats();
+                        renderTable();
+                        showFeedback('Simulasi UI Statis: "' + deletedLabel + '" dihapus dari daftar.', 'danger');
+                    }
+                    deleteModal.classList.add('hidden');
+                });
+            }
+
+            if (searchInput) {
+                searchInput.addEventListener('input', function () {
+                    currentPage = 1;
                     renderTable();
-                    showFeedback('Simulasi UI Statis: "' + deletedLabel + '" dihapus dari daftar.', 'danger');
-                }
-                deleteModal.classList.add('hidden');
-            });
-        }
+                });
+            }
+            if (filter1) {
+                filter1.addEventListener('change', function () {
+                    currentPage = 1;
+                    renderTable();
+                });
+            }
+            if (filter2) {
+                filter2.addEventListener('change', function () {
+                    currentPage = 1;
+                    renderTable();
+                });
+            }
+            if (perPageSelect) {
+                perPageSelect.addEventListener('change', function () {
+                    currentPage = 1;
+                    renderTable();
+                });
+            }
 
-        if (searchInput) {
-            searchInput.addEventListener('input', function () {
-                currentPage = 1;
-                renderTable();
-            });
+            refreshStats();
+            renderTable();
         }
-        if (filter1) {
-            filter1.addEventListener('change', function () {
-                currentPage = 1;
-                renderTable();
-            });
-        }
-        if (filter2) {
-            filter2.addEventListener('change', function () {
-                currentPage = 1;
-                renderTable();
-            });
-        }
-        if (perPageSelect) {
-            perPageSelect.addEventListener('change', function () {
-                currentPage = 1;
-                renderTable();
-            });
-        }
-
-        refreshStats();
-        renderTable();
     }
 
     // 2. Halaman Form Tambah & Edit (Berita, Kategori, Unit, Poster, Topik)
@@ -255,17 +262,19 @@
             }, 0);
         });
 
-        form.addEventListener('submit', function (event) {
-            event.preventDefault();
-            if (!form.reportValidity()) return;
+        if (!form.hasAttribute('data-server-form')) {
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                if (!form.reportValidity()) return;
 
-            const itemTitle = titleField ? titleField.value.trim() : entityLabel;
-            if (mode === 'edit') {
-                showFeedback('Simulasi UI Statis: Perubahan ' + entityLabel.toLowerCase() + ' "' + itemTitle + '" siap disimpan (belum tersimpan ke database).', 'success');
-            } else {
-                showFeedback('Simulasi UI Statis: ' + entityLabel + ' baru "' + itemTitle + '" siap ditambahkan (belum tersimpan ke database).', 'success');
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+                const itemTitle = titleField ? titleField.value.trim() : entityLabel;
+                if (mode === 'edit') {
+                    showFeedback('Simulasi UI Statis: Perubahan ' + entityLabel.toLowerCase() + ' "' + itemTitle + '" siap disimpan (belum tersimpan ke database).', 'success');
+                } else {
+                    showFeedback('Simulasi UI Statis: ' + entityLabel + ' baru "' + itemTitle + '" siap ditambahkan (belum tersimpan ke database).', 'success');
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
     }
 })();

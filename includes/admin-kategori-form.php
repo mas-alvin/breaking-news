@@ -2,10 +2,12 @@
 $formMode = $formMode ?? 'create';
 $formHeading = $formHeading ?? ($formMode === 'edit' ? 'Edit Kategori Berita' : 'Tambah Kategori Berita');
 $submitLabel = $formMode === 'edit' ? 'Simpan Perubahan' : 'Simpan Kategori';
+$formError = $formError ?? '';
 
+$valId = $valId ?? '';
 $valNama = $valNama ?? '';
 $valSlug = $valSlug ?? '';
-$valUrutan = $valUrutan ?? '11';
+$valUrutan = $valUrutan ?? '1';
 $valTampilMenu = $valTampilMenu ?? 'Ya';
 $valDeskripsi = $valDeskripsi ?? '';
 ?>
@@ -16,14 +18,11 @@ $valDeskripsi = $valDeskripsi ?? '';
         <span class="text-gray-800 font-bold"><?= e($formHeading) ?></span>
     </div>
 
-    <!-- Banner Feedback Simulasi Statis -->
-    <div id="crud-feedback-banner" class="hidden border px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2">
-            <span id="crud-feedback-text" class="font-semibold"></span>
-            <a href="<?= e(url('admin/kategori.php')) ?>" class="underline font-bold">Lihat Daftar Kategori &rarr;</a>
+    <?php if ($formError !== ''): ?>
+        <div class="border border-red-300 bg-red-50 text-[#990000] px-4 py-3 text-xs font-semibold">
+            <?= e($formError) ?>
         </div>
-        <button type="button" id="crud-feedback-close" class="font-bold text-sm leading-none cursor-pointer">&times;</button>
-    </div>
+    <?php endif; ?>
 
     <section class="border border-gray-300 bg-white">
         <div class="px-5 py-3 bg-gray-50 border-b border-gray-200 flex items-center justify-between gap-3">
@@ -35,11 +34,16 @@ $valDeskripsi = $valDeskripsi ?? '';
             </a>
         </div>
 
-        <form data-crud-form
+        <form method="post"
+              data-crud-form
+              data-server-form
               data-form-mode="<?= e($formMode) ?>"
               data-entity-label="Kategori"
-              class="p-5 space-y-4 text-xs sm:text-sm"
-              novalidate>
+              class="p-5 space-y-4 text-xs sm:text-sm">
+            <?php if ($formMode === 'edit'): ?>
+                <input type="hidden" name="id" value="<?= e((string) $valId) ?>">
+            <?php endif; ?>
+
             <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
                 <div class="md:col-span-6">
                     <label for="input-kategori-nama" class="block text-xs font-bold text-gray-800 mb-1">
@@ -78,7 +82,7 @@ $valDeskripsi = $valDeskripsi ?? '';
                            id="input-kategori-urutan"
                            name="urutan"
                            min="1"
-                           value="<?= e($valUrutan) ?>"
+                           value="<?= e((string) $valUrutan) ?>"
                            required
                            class="w-full border border-gray-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-[#cc0000]">
                 </div>
